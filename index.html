@@ -238,4 +238,24 @@ applySavedTheme();
 loadCloudBooks();
 </script>
 <script src="./catalog-enhancements.js" defer></script>
+<style id="book-detail-modern-override">
+.book-detail-panel{background:linear-gradient(145deg,#112a42,#0b1b2d)!important;color:#edf6ff!important;border:1px solid #4b849c!important;box-shadow:0 28px 90px #0008,0 0 30px #39c7e51c!important}
+.book-detail-cover{background:linear-gradient(145deg,#183954,#0b1b2c)!important;border:1px solid #ffffff1a!important}
+.book-detail-copy h2{color:#f2f8ff!important}.book-detail-copy p{color:#b3c8dc!important}
+.book-detail-tag{background:#163c51!important;color:#8ce5ef!important}
+.book-detail-actions .read{background:linear-gradient(135deg,#56d4e9,#318cc4)!important;color:#062033!important}
+.book-detail-actions .download{background:#163c51!important;color:#a5eaf1!important}
+#bookDetailClose{background:#1d3a53!important;color:#f2fbff!important}
+#bookDetailShare{color:#8ce5f2!important}
+body.light .book-detail-panel{background:linear-gradient(145deg,#fff,#f2f8fc)!important;color:#1b2e4b!important;border-color:#d5e5ee!important}
+body.light .book-detail-copy h2{color:#193b56!important}body.light .book-detail-copy p{color:#687993!important}
+body.light .book-detail-cover{background:linear-gradient(145deg,#eaf4fa,#f8fbff)!important}
+body.light .book-detail-tag{background:#e4f7fa!important;color:#247c93!important}
+body.light .book-detail-actions .read{background:linear-gradient(135deg,#245d9f,#147dc4)!important;color:#fff!important}
+body.light .book-detail-actions .download{background:#edf5fa!important;color:#315f80!important}
+body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important}
+</style>
+<script id="maktabat-search-accessibility">
+(()=>{const input=document.getElementById('search');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(typeof doSearch==='function')doSearch();document.getElementById('library')?.scrollIntoView({behavior:'smooth',block:'start'})}});const grid=document.getElementById('bookGrid');if(grid){const observer=new MutationObserver(()=>{grid.querySelectorAll('.card').forEach(card=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');const title=card.querySelector('h3')?.textContent;if(title)card.setAttribute('aria-label','تفاصيل الكتاب: '+title)})});observer.observe(grid,{childList:true})}})();
+</script>
 </body></html>
