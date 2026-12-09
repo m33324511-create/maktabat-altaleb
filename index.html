@@ -411,13 +411,12 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 </script>
 
 <script id="pull-cord-footer-script">
-(()=>{const cord=document.getElementById('footerCord'),footer=document.getElementById('site-footer'),panel=document.getElementById('footerReveal');if(!cord||!footer||!panel)return;let startY=0,pulling=false;
+(()=>{const cord=document.getElementById('footerCord'),footer=document.getElementById('site-footer'),panel=document.getElementById('footerReveal');if(!cord||!footer||!panel)return;let startY=0,pulling=false,suppressClick=false;
 const toggle=()=>{const lit=footer.classList.toggle('is-lit');cord.setAttribute('aria-expanded',String(lit));panel.setAttribute('aria-hidden',String(!lit));cord.classList.add('is-pulled');setTimeout(()=>cord.classList.remove('is-pulled'),260)};
 cord.addEventListener('pointerdown',e=>{pulling=true;startY=e.clientY;cord.setPointerCapture?.(e.pointerId);cord.classList.add('is-pulled')});
-cord.addEventListener('pointerup',e=>{if(!pulling)return;pulling=false;const distance=Math.abs(e.clientY-startY);cord.classList.remove('is-pulled');if(distance>5||e.pointerType==='mouse'||e.pointerType==='touch')toggle()});
+cord.addEventListener('pointerup',e=>{if(!pulling)return;pulling=false;const distance=Math.abs(e.clientY-startY);cord.classList.remove('is-pulled');if(distance>5||e.pointerType==='mouse'||e.pointerType==='touch'){suppressClick=true;toggle()}});
 cord.addEventListener('pointercancel',()=>{pulling=false;cord.classList.remove('is-pulled')});
-cord.addEventListener('click',()=>{if(!pulling&& !cord.dataset.pointerUsed)toggle();cord.dataset.pointerUsed=''});
-cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+cord.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();return}toggle()});
 })();
 </script>
 </body></html>
