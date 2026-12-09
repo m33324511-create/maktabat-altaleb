@@ -278,6 +278,24 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 @media(prefers-reduced-motion:reduce){.card .actions .download-motion,.card .actions .download-motion::before,.card .actions .download-motion .download-icon{animation:none!important}}
 </style>
 
+
+<style id="download-button-motion">
+.download,.download-motion{
+ position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ font-weight:900;box-shadow:0 5px 18px #25b9e833;
+ animation:download-pulse 2.4s ease-in-out infinite;
+ transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;
+}
+.download::after,.download-motion::after{
+ content:"";position:absolute;top:-60%;left:-65%;width:38%;height:220%;
+ background:linear-gradient(90deg,transparent,#ffffff70,transparent);
+ transform:skewX(-22deg);animation:download-shine 3.8s ease-in-out infinite;pointer-events:none;
+}
+@keyframes download-pulse{0%,100%{box-shadow:0 5px 16px #25b9e82b}50%{box-shadow:0 7px 25px #25b9e866}}
+@keyframes download-shine{0%,65%{left:-65%}100%{left:140%}}
+.download:hover,.download-motion:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.1);box-shadow:0 9px 24px #25b9e855}
+@media(prefers-reduced-motion:reduce){.download,.download-motion,.download::after,.download-motion::after{animation:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header"><nav class="nav-shell"><a class="brand" href="/" aria-label="مكتبة الطالب الدحيح - الرئيسية"><span class="brand-mark">م</span><span class="brand-copy"><strong>مكتبة الطالب</strong><small>مساحتك للمعرفة</small></span></a><div class="nav-links"><a href="/" aria-label="الرئيسية">الرئيسية</a><a href="#library">تصفح الكتب</a><a href="#how">كيف تعمل المكتبة؟</a><a href="/about">عن المكتبة</a></div><div class="nav-actions"><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">☀️</button><a class="nav-cta" href="#library">اكتشف المكتبة <span>←</span></a></div></nav></header>
