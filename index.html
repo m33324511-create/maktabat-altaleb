@@ -248,10 +248,40 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 }
 </style>
 
+
+<style id="animated-download-button">
+.card .actions .download-motion{
+ position:relative;isolation:isolate;overflow:hidden;
+ display:inline-flex;align-items:center;justify-content:center;gap:10px;
+ min-width:150px;padding:12px 20px;border:1px solid #54d5ed66;
+ border-radius:14px;color:#062033!important;
+ background:linear-gradient(110deg,#56d8ee,#39b9df,#77e6f2);
+ background-size:220% 100%;
+ font-weight:800;text-decoration:none;
+ box-shadow:0 7px 22px #35c5e544,0 0 0 0 #35c5e500;
+ animation:download-button-float 2.8s ease-in-out infinite,download-button-shimmer 5s linear infinite;
+ transition:transform .25s ease,box-shadow .25s ease;
+}
+.card .actions .download-motion::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:linear-gradient(110deg,transparent 20%,#ffffff99 48%,transparent 72%);
+ transform:translateX(-130%);animation:download-sheen 3.4s ease-in-out infinite;
+}
+.card .actions .download-motion .download-icon{font-size:1.2em;animation:download-icon-bounce 1.8s ease-in-out infinite}
+.card .actions .download-motion .download-arrow{font-size:1.15em;opacity:.75}
+.card .actions .download-motion:hover{transform:translateY(-4px) scale(1.025);box-shadow:0 12px 28px #35c5e566}
+.card .actions .download-motion:active{transform:scale(.97)}
+@keyframes download-button-float{0%,100%{translate:0 0}50%{translate:0 -3px}}
+@keyframes download-button-shimmer{0%{background-position:100% 0}100%{background-position:-120% 0}}
+@keyframes download-sheen{0%,35%{transform:translateX(-130%)}75%,100%{transform:translateX(130%)}}
+@keyframes download-icon-bounce{0%,100%{transform:translateY(-2px)}50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){.card .actions .download-motion,.card .actions .download-motion::before,.card .actions .download-motion .download-icon{animation:none!important}}
+</style>
+
 </head>
 <body>
 <header class="site-header"><nav class="nav-shell"><a class="brand" href="/" aria-label="مكتبة الطالب الدحيح - الرئيسية"><span class="brand-mark">م</span><span class="brand-copy"><strong>مكتبة الطالب</strong><small>مساحتك للمعرفة</small></span></a><div class="nav-links"><a href="/" aria-label="الرئيسية">الرئيسية</a><a href="#library">تصفح الكتب</a><a href="#how">كيف تعمل المكتبة؟</a><a href="/about">عن المكتبة</a></div><div class="nav-actions"><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">☀️</button><a class="nav-cta" href="#library">اكتشف المكتبة <span>←</span></a></div></nav></header>
-<section class="hero hero-modern"><div class="hero-shell"><div class="hero-copy"><span class="hero-kicker"><i></i> بوابتك الذكية للتعلّم</span><h1>كل ما تحتاجه<br><em>لتتعلم وتتفوّق.</em></h1><p>اكتشف الكتب والمذكرات والملفات التعليمية في مكتبة واحدة. ابحث بسهولة، تصفّح براحتك، وابدأ رحلتك نحو معرفة أكبر.</p><div class="search search-modern"><span class="search-symbol">⌕</span><input id="search" placeholder="ابحث باسم الكتاب أو المادة أو الموضوع..." aria-label="ابحث في المكتبة"><button onclick="doSearch()">ابحث الآن <span>←</span></button></div><div class="hero-benefits"><span>✓ مصادر تعليمية متنوعة</span><span>✓ وصول سهل وسريع</span><span>✓ قراءة وتحميل</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glow"></div><div class="floating-note note-top">مساحة لكل فكرة ✦</div><div class="book-stack"><div class="book book-back"><span>KNOWLEDGE</span></div><div class="book book-mid"><span>LEARN</span></div><div class="book book-front"><div class="book-emblem">✳</div><strong>اقرأ<br>واكتشف</strong><small>YOUR NEXT CHAPTER</small></div></div><div class="floating-note note-bottom"><span>✦</span> المعرفة تبدأ من هنا</div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div></div><div class="hero-bottom"><span>مكتبة الطالب الدحيح</span><span>معرفة أكثر، خطوات أبعد <b>✦</b></span></div></section>
+<section class="hero hero-modern"><div class="hero-shell"><div class="hero-copy"><span class="hero-kicker"><i></i> بوابتك الذكية للتعلّم</span><h1>كل ما تحتاجه<br><em>لتتعلم وتتفوّق.</em></h1><p>اكتشف الكتب والمذكرات والملفات التعليمية في مكتبة واحدة. ابحث بسهولة، تصفّح براحتك، وابدأ رحلتك نحو معرفة أكبر.</p><div class="search search-modern"><span class="search-symbol">⌕</span><input id="search" placeholder="ابحث باسم الكتاب أو المادة أو الموضوع..." aria-label="ابحث في المكتبة"><button onclick="doSearch()">ابحث الآن <span>←</span></button></div><div class="hero-benefits"><span>✓ مصادر تعليمية متنوعة</span><span>✓ وصول سهل وسريع</span><span>✓ تحميل مباشر</span></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-glow"></div><div class="floating-note note-top">مساحة لكل فكرة ✦</div><div class="book-stack"><div class="book book-back"><span>KNOWLEDGE</span></div><div class="book book-mid"><span>LEARN</span></div><div class="book book-front"><div class="book-emblem">✳</div><strong>اقرأ<br>واكتشف</strong><small>YOUR NEXT CHAPTER</small></div></div><div class="floating-note note-bottom"><span>✦</span> المعرفة تبدأ من هنا</div><div class="art-dot dot-one"></div><div class="art-dot dot-two"></div></div></div><div class="hero-bottom"><span>مكتبة الطالب الدحيح</span><span>معرفة أكثر، خطوات أبعد <b>✦</b></span></div></section>
 <main class="container" id="library"><div class="title"><h2>📚 المكتبة</h2><button class="upload-btn" onclick="openUploadGate()">➕ إضافة كتاب</button></div>
 <div class="filters"><button class="filter active" onclick="filterBooks('all',this)">الكل</button><button class="filter" onclick="filterBooks('رياضيات',this)">رياضيات</button><button class="filter" onclick="filterBooks('عربي',this)">عربي</button><button class="filter" onclick="filterBooks('تاريخ',this)">تاريخ</button><button class="filter" onclick="filterBooks('إنجليزي',this)">إنجليزي</button><button class="filter" onclick="filterBooks('فيزياء',this)">فيزياء</button><button class="filter" onclick="filterBooks('برمجة',this)">برمجة</button><button class="filter" onclick="filterBooks('فرنسية',this)">فرنسية</button><button class="filter" onclick="filterBooks('كيمياء',this)">كيمياء</button><button class="filter" onclick="filterBooks('فلسفة',this)">فلسفة</button></div>
 <div id="bookGrid" class="grid"></div></main>
@@ -268,7 +298,7 @@ function esc(v){return String(v??'').replace(/[&<>\"']/g,c=>({'&':'&amp;','<':'&
 function driveId(url){const m=String(url||'').match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);return m?m[1]:null}
 function previewUrl(url){const id=driveId(url);return id?'https://drive.google.com/file/d/'+id+'/preview':url}
 function downloadUrl(url){const id=driveId(url);return id?'https://drive.google.com/uc?export=download&id='+id:url}
-function render(list=books){const g=document.getElementById('bookGrid');if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="big">📂</div><h3>المكتبة فارغة حاليًا</h3><p>لم يتم العثور على كتب.</p></div>';return}g.innerHTML=list.map((b,i)=>{const raw=b.file||b.external_url||'';const down=downloadUrl(raw);const admin=uploadPasswordSession?'<button class="delete" onclick="deleteBook(\''+esc(b.id)+'\',\''+esc(b.title)+'\')">🗑️ حذف</button>':'';return '<article class="card"><div class="cover">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="غلاف الكتاب">':'📘')+'</div><span class="tag">'+esc(b.subject||'أخرى')+'</span><h3>'+esc(b.title)+'</h3><p>'+esc(b.description||'')+'</p><div class="actions">'+(raw?'<button class="primary" onclick="openPDF(\''+esc(previewUrl(raw))+'\',\''+esc(b.title)+'\')">📖 قراءة</button><a class="download" href="'+esc(down)+'" target="_blank" rel="noopener">⬇️ تحميل</a>':'<span class="hint">لا يوجد رابط للكتاب</span>')+admin+'</div></article>'}).join('')}
+function render(list=books){const g=document.getElementById('bookGrid');if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1"><div class="big">📂</div><h3>المكتبة فارغة حاليًا</h3><p>لم يتم العثور على كتب.</p></div>';return}g.innerHTML=list.map((b,i)=>{const raw=b.file||b.external_url||'';const down=downloadUrl(raw);const admin=uploadPasswordSession?'<button class="delete" onclick="deleteBook(\''+esc(b.id)+'\',\''+esc(b.title)+'\')">🗑️ حذف</button>':'';return '<article class="card"><div class="cover">'+(b.cover?'<img src="'+esc(b.cover)+'" alt="غلاف الكتاب">':'📘')+'</div><span class="tag">'+esc(b.subject||'أخرى')+'</span><h3>'+esc(b.title)+'</h3><p>'+esc(b.description||'')+'</p><div class="actions">'+(raw?'<a class="download download-motion" href="'+esc(down)+'" target="_blank" rel="noopener" download aria-label="تحميل '+esc(b.title)+'"><span class="download-icon">⬇</span><span>تحميل الكتاب</span><span class="download-arrow">↓</span></a>':'<span class="hint">لا يوجد رابط للكتاب</span>')+admin+'</div></article>'}).join('')}
 async function loadCloudBooks(){const g=document.getElementById('bookGrid');g.innerHTML='<div class="empty" style="grid-column:1/-1">⏳ جاري تحميل الكتب...</div>';try{const r=await fetch(UPLOAD_FUNCTION,{method:'GET',cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);const rows=await r.json();books.length=0;rows.forEach(b=>books.push({id:b.id,title:b.title,subject:b.subject,description:b.description,file:b.file_url||b.external_url||'',external_url:b.external_url||'',cover:b.cover_url||''}));render()}catch(e){console.error('BOOKS LOAD ERROR:',e);g.innerHTML='<div class="empty" style="grid-column:1/-1">⚠️ تعذر تحميل الكتب حاليًا.<br><small>حاول تحديث الصفحة مرة أخرى.</small></div>'}}
 function filterBooks(s,btn){document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));btn.classList.add('active');render(s==='all'?books:books.filter(b=>b.subject===s))}
 function doSearch(){const q=document.getElementById('search').value.trim().toLowerCase();render(!q?books:books.filter(b=>(b.title+' '+(b.subject||'')+' '+(b.description||'')).toLowerCase().includes(q)))}
