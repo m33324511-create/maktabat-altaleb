@@ -296,6 +296,40 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 .download:hover,.download-motion:hover{transform:translateY(-3px) scale(1.015);filter:brightness(1.1);box-shadow:0 9px 24px #25b9e855}
 @media(prefers-reduced-motion:reduce){.download,.download-motion,.download::after,.download-motion::after{animation:none!important}}
 </style>
+
+<style id="pull-cord-footer">
+.site-footer{position:relative;margin-top:60px;padding:0 18px 26px!important;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#123b59 0%,#07182b 58%,#061221 100%)!important;border-top:1px solid #25c9ee55;color:#eaf8ff!important;isolation:isolate}
+.site-footer:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 30%,#00cfff20,transparent 48%);opacity:.35;transition:opacity .8s;z-index:-1}
+.site-footer.is-lit:before{opacity:1}
+.footer-pullzone{height:116px;position:relative;display:flex;justify-content:center;align-items:flex-start}
+.cord-hint{position:absolute;top:18px;color:#9dbbd0;font-size:13px;letter-spacing:.2px;transition:opacity .3s}
+.footer-cord{position:absolute;top:0;left:50%;transform:translateX(-50%);width:54px;height:100px;padding:0;border:0;background:transparent;cursor:grab;touch-action:none;display:flex;flex-direction:column;align-items:center;z-index:2}
+.footer-cord:focus-visible{outline:2px solid #46e6ff;outline-offset:5px;border-radius:24px}
+.cord-thread{width:2px;height:58px;background:linear-gradient(#e9c86e,#58e5ff);box-shadow:0 0 9px #35dfff88;transform-origin:top;transition:height .28s cubic-bezier(.2,.8,.2,1)}
+.cord-grip{width:22px;height:30px;margin-top:-1px;border:2px solid #f1d27e;border-radius:8px 8px 13px 13px;background:linear-gradient(135deg,#fff0b0,#b88932 65%,#72501d);box-shadow:0 0 13px #e6be5c77,0 4px 10px #0008;position:relative;transition:transform .25s}
+.cord-grip:before{content:"";position:absolute;top:4px;left:5px;width:8px;height:8px;border-radius:50%;background:#fff7cf;opacity:.85}
+.cord-grip span{position:absolute;bottom:4px;left:8px;width:3px;height:8px;border-radius:5px;background:#7c5a25}
+.footer-cord:active .cord-thread,.footer-cord.is-pulled .cord-thread{height:76px}
+.footer-cord:active .cord-grip,.footer-cord.is-pulled .cord-grip{transform:translateY(17px) rotate(8deg)}
+.site-footer.is-lit .cord-grip{box-shadow:0 0 22px #55eaff,0 0 38px #e6be5c99}
+.site-footer.is-lit .cord-thread{background:linear-gradient(#f8d979,#44e9ff);box-shadow:0 0 15px #4beaff}
+.site-footer.is-lit .cord-hint{opacity:.55}
+.footer-reveal{max-width:850px;margin:0 auto;max-height:0;opacity:0;transform:translateY(24px) scale(.98);overflow:hidden;transition:max-height .85s cubic-bezier(.2,.8,.2,1),opacity .65s ease,transform .75s ease}
+.site-footer.is-lit .footer-reveal{max-height:460px;opacity:1;transform:translateY(0) scale(1);overflow:visible}
+.footer-profile{display:flex;align-items:center;justify-content:center;gap:clamp(20px,5vw,52px);padding:22px clamp(16px,4vw,34px);border:1px solid #35dfff66;border-radius:26px;background:linear-gradient(135deg,#0c2944eF,#07182beF);box-shadow:0 0 32px #20cfff2c,inset 0 0 24px #20cfff0b}
+.footer-portrait-frame{width:clamp(126px,24vw,190px);aspect-ratio:3/4;flex:0 0 auto;padding:6px;border-radius:22px;border:2px solid #39dcff;box-shadow:0 0 18px #28dfff99,0 0 38px #28dfff44;overflow:hidden;background:#0a2740}
+.footer-portrait-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 27%;border-radius:15px;filter:contrast(1.04) saturate(1.06)}
+.footer-profile-copy{text-align:right;max-width:460px}
+.footer-eyebrow{color:#56e4ff;font-size:12px;font-weight:800;letter-spacing:1px}
+.footer-profile-copy h3{margin:8px 0;color:#f5d889;font-size:clamp(22px,4vw,32px)}
+.footer-profile-copy p{margin:0 0 15px;color:#b8d6e7}
+.footer-credit{display:inline-block;color:#f3d27c;padding:9px 14px;border:1px solid #e4bf6b88;border-radius:999px;background:#e4bf6b10}
+.footer-profile .contact-whatsapp{margin:14px 8px 0 0}
+.footer-about-link{display:inline-block;margin:14px 10px 0;color:#8fdfff!important;text-decoration:none}
+.footer-bottom{padding-top:24px;color:#8ba6bb;font-size:13px}
+@media(max-width:600px){.footer-profile{flex-direction:column;text-align:center;gap:18px;padding:20px 15px}.footer-profile-copy{text-align:center}.site-footer.is-lit .footer-reveal{max-height:650px}.footer-portrait-frame{width:156px}.footer-pullzone{height:105px}}
+@media(prefers-reduced-motion:reduce){.footer-reveal,.cord-thread,.cord-grip,.site-footer:before{transition:none!important}}
+</style>
 </head>
 <body>
 <header class="site-header"><nav class="nav-shell"><a class="brand" href="/" aria-label="مكتبة الطالب الدحيح - الرئيسية"><span class="brand-mark">م</span><span class="brand-copy"><strong>مكتبة الطالب</strong><small>مساحتك للمعرفة</small></span></a><div class="nav-links"><a href="/" aria-label="الرئيسية">الرئيسية</a><a href="#library">تصفح الكتب</a><a href="#how">كيف تعمل المكتبة؟</a><a href="/about">عن المكتبة</a></div><div class="nav-actions"><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">☀️</button><a class="nav-cta" href="#library">اكتشف المكتبة <span>←</span></a></div></nav></header>
@@ -305,7 +339,28 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 <div id="bookGrid" class="grid"></div></main>
 <section class="container" id="how"><div class="guide"><h2>⚙️ إضافة الكتب</h2><p>يمكن لصاحب كلمة المرور إضافة كتاب، وبعد نجاح الرفع يظهر الكتاب لجميع الزوار مباشرة.</p></div></section>
 <section class="container" id="seo-content"><div class="guide"><h2>مكتبة الطالب الدحيح للكتب والمذكرات التعليمية</h2><p>مكتبة الطالب الدحيح هي مكتبة تعليمية مجانية للطلاب، تجمع الكتب والمذكرات والمراجع والملفات الدراسية في مكان واحد، وتساعد على البحث والوصول إلى المصادر التعليمية بسهولة.</p><h3>المواد والمجالات المتاحة</h3><p>يمكنك تصفح مواد مثل الرياضيات، اللغة العربية، التاريخ، اللغة الإنجليزية، الفيزياء، البرمجة، الفرنسية، الكيمياء، الفلسفة وغيرها من المواد التعليمية.</p><p><a href="/about" style="color:#8eabff;font-weight:bold">تعرف على مكتبة الطالب الدحيح وأهدافها</a> أو <a href="#library" style="color:#8eabff;font-weight:bold">تصفح الكتب والمذكرات</a>.</p></div></section>
-<footer><img class="gaza-footer-logo" src="./assets/free-gaza-palestine.svg" alt="Free Gaza Free Palestine"><b>Developed by moaaz</b><br><a class="contact-whatsapp" href="https://wa.me/201124659474" target="_blank" rel="noopener noreferrer">💬 تواصل مع المنشئ عبر واتساب</a><br><a href="/about" style="color:#8eabff">عن مكتبة الطالب الدحيح</a><br>© 2026 مكتبة الطالب الدحيح</footer>
+<footer class="site-footer" id="site-footer">
+  <div class="footer-pullzone">
+    <span class="cord-hint">اسحب الحبل لإضاءة الركن ✦</span>
+    <button class="footer-cord" id="footerCord" type="button" aria-expanded="false" aria-controls="footerReveal" aria-label="اسحب الحبل لإظهار صورة المطور">
+      <span class="cord-thread"></span><span class="cord-grip"><span></span></span>
+    </button>
+  </div>
+  <div class="footer-reveal" id="footerReveal" aria-hidden="true">
+    <div class="footer-profile">
+      <div class="footer-portrait-frame"><img src="./assets/moaaz-portrait.webp" alt="صورة منشئ مكتبة الطالب" loading="lazy"></div>
+      <div class="footer-profile-copy">
+        <span class="footer-eyebrow">من وراء المكتبة</span>
+        <h3>مكتبة الطالب</h3>
+        <p>المعرفة تبدأ بفكرة… وتكبر بالاكتشاف.</p>
+        <b class="footer-credit">Developed by moaaz amer ✦</b>
+        <a class="contact-whatsapp" href="https://wa.me/201124659474" target="_blank" rel="noopener noreferrer">💬 تواصل مع المنشئ عبر واتساب</a>
+        <a class="footer-about-link" href="/about">عن مكتبة الطالب الدحيح</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2026 مكتبة الطالب الدحيح</div>
+</footer>
 <div class="upload-modal" id="uploadModal"><div class="upload-box"><h3>🔐 إضافة كتاب</h3><div id="gate"><p>أدخل كلمة المرور للمتابعة.</p><input id="uploadPassword" type="password" placeholder="كلمة المرور"><div class="upload-actions"><button class="primary" onclick="verifyUploadPassword()">متابعة</button><button class="danger" onclick="closeUpload()">إلغاء</button></div></div><div id="uploadForm" style="display:none"><label>ملف PDF (اختياري)</label><input id="bookFile" type="file" accept="application/pdf"><label>رابط الكتاب (اختياري)</label><input id="bookExternalUrl" type="url" placeholder="https://..."><label>صورة الغلاف (اختياري)</label><input id="bookCover" type="file" accept="image/*"><label>اسم الكتاب</label><input id="bookTitle" placeholder="اسم الكتاب"><label>التصنيف</label><select id="bookSubject"><option>رياضيات</option><option>عربي</option><option>تاريخ</option><option>إنجليزي</option><option>فيزياء</option><option>برمجة</option><option>فرنسية</option><option>كيمياء</option><option>فلسفة</option><option>علوم</option><option>أخرى</option></select><label>وصف مختصر</label><input id="bookDescription" placeholder="وصف الكتاب"><div class="upload-actions"><button class="primary" id="uploadBtn" onclick="uploadBook()">☁️ رفع الكتاب</button><button class="danger" id="uploadCancelBtn" onclick="closeUpload()">إلغاء</button></div><div class="progress-wrap" id="uploadProgress"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-info"><span id="progressPercent">0%</span><span id="progressRemaining">متبقي 100%</span></div></div><p id="uploadStatus" class="hint"></p></div></div></div>
 <div class="pdf-modal" id="pdfModal"><div class="pdf-top"><strong id="pdfTitle">عرض الكتاب</strong><button onclick="closePDF()">✕ إغلاق</button></div><iframe class="pdf-frame" id="pdfFrame"></iframe></div>
 <script>
@@ -353,5 +408,16 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 </style>
 <script id="maktabat-search-accessibility">
 (()=>{const input=document.getElementById('search');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(typeof doSearch==='function')doSearch();document.getElementById('library')?.scrollIntoView({behavior:'smooth',block:'start'})}});const grid=document.getElementById('bookGrid');if(grid){const observer=new MutationObserver(()=>{grid.querySelectorAll('.card').forEach(card=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');const title=card.querySelector('h3')?.textContent;if(title)card.setAttribute('aria-label','تفاصيل الكتاب: '+title)})});observer.observe(grid,{childList:true})}})();
+</script>
+
+<script id="pull-cord-footer-script">
+(()=>{const cord=document.getElementById('footerCord'),footer=document.getElementById('site-footer'),panel=document.getElementById('footerReveal');if(!cord||!footer||!panel)return;let startY=0,pulling=false;
+const toggle=()=>{const lit=footer.classList.toggle('is-lit');cord.setAttribute('aria-expanded',String(lit));panel.setAttribute('aria-hidden',String(!lit));cord.classList.add('is-pulled');setTimeout(()=>cord.classList.remove('is-pulled'),260)};
+cord.addEventListener('pointerdown',e=>{pulling=true;startY=e.clientY;cord.setPointerCapture?.(e.pointerId);cord.classList.add('is-pulled')});
+cord.addEventListener('pointerup',e=>{if(!pulling)return;pulling=false;const distance=Math.abs(e.clientY-startY);cord.classList.remove('is-pulled');if(distance>5||e.pointerType==='mouse'||e.pointerType==='touch')toggle()});
+cord.addEventListener('pointercancel',()=>{pulling=false;cord.classList.remove('is-pulled')});
+cord.addEventListener('click',()=>{if(!pulling&& !cord.dataset.pointerUsed)toggle();cord.dataset.pointerUsed=''});
+cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
+})();
 </script>
 </body></html>
