@@ -200,6 +200,54 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 @media(max-width:360px){.brand-copy strong{font-size:12px}.nav-cta{font-size:10px;padding:8px}.hero-copy h1{font-size:34px}.hero-art{transform:scale(.68);margin:-22px auto -28px}.grid{grid-template-columns:1fr}.grid .card .cover{height:180px}}
 @media(prefers-reduced-motion:reduce){.grid .card,.brand-mark,.nav-cta{transition:none!important}}
 </style>
+
+<style id="hero-art-motion">
+/* Gentle motion for the 3D hero illustration */
+.hero-art .book-stack{
+  transform-origin:50% 55%;
+  animation:book-stack-float 6s ease-in-out infinite;
+  will-change:transform;
+}
+.hero-art .book-back{animation:book-back-drift 7s ease-in-out infinite}
+.hero-art .book-mid{animation:book-mid-drift 6.5s ease-in-out infinite}
+.hero-art .book-front{animation:book-front-drift 6s ease-in-out infinite}
+.hero-art .art-orbit{transform-origin:center;will-change:transform}
+.hero-art .orbit-one{animation:orbit-breathe 18s linear infinite}
+.hero-art .orbit-two{animation:orbit-breathe-reverse 24s linear infinite}
+.hero-art .art-glow{animation:glow-pulse 4.5s ease-in-out infinite}
+.hero-art .floating-note{animation:note-float 5s ease-in-out infinite}
+.hero-art .note-bottom{animation-delay:-2.5s}
+.hero-art .art-dot{animation:dot-pulse 2.8s ease-in-out infinite}
+.hero-art .dot-two{animation-delay:-1.4s}
+@keyframes book-stack-float{
+  0%,100%{transform:translate3d(0,0,0) rotateY(-17deg) rotateX(5deg)}
+  50%{transform:translate3d(0,-13px,8px) rotateY(-12deg) rotateX(7deg)}
+}
+@keyframes book-back-drift{
+  0%,100%{transform:rotate(12deg) translateZ(-35px) translateY(0)}
+  50%{transform:rotate(14deg) translateZ(-35px) translateY(-5px)}
+}
+@keyframes book-mid-drift{
+  0%,100%{transform:rotate(-9deg) translateZ(-15px) translateY(0)}
+  50%{transform:rotate(-7deg) translateZ(-15px) translateY(-7px)}
+}
+@keyframes book-front-drift{
+  0%,100%{transform:rotate(-5deg) translateZ(25px) translateY(0)}
+  50%{transform:rotate(-3.5deg) translateZ(25px) translateY(-3px)}
+}
+@keyframes orbit-breathe{0%{transform:rotate(-24deg)}100%{transform:rotate(336deg)}}
+@keyframes orbit-breathe-reverse{0%{transform:rotate(0)}100%{transform:rotate(-360deg)}}
+@keyframes glow-pulse{0%,100%{opacity:.65;transform:scale(.94)}50%{opacity:1;transform:scale(1.09)}}
+@keyframes note-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes dot-pulse{0%,100%{opacity:.65;transform:scale(.85)}50%{opacity:1;transform:scale(1.45)}}
+@media(prefers-reduced-motion:reduce){
+ .hero-art .book-stack,.hero-art .book-back,.hero-art .book-mid,.hero-art .book-front,
+ .hero-art .art-orbit,.hero-art .art-glow,.hero-art .floating-note,.hero-art .art-dot{
+  animation:none!important;will-change:auto
+ }
+}
+</style>
+
 </head>
 <body>
 <header class="site-header"><nav class="nav-shell"><a class="brand" href="/" aria-label="مكتبة الطالب الدحيح - الرئيسية"><span class="brand-mark">م</span><span class="brand-copy"><strong>مكتبة الطالب</strong><small>مساحتك للمعرفة</small></span></a><div class="nav-links"><a href="/" aria-label="الرئيسية">الرئيسية</a><a href="#library">تصفح الكتب</a><a href="#how">كيف تعمل المكتبة؟</a><a href="/about">عن المكتبة</a></div><div class="nav-actions"><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">☀️</button><a class="nav-cta" href="#library">اكتشف المكتبة <span>←</span></a></div></nav></header>
