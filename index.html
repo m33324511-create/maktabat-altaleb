@@ -339,27 +339,7 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 <div id="bookGrid" class="grid"></div></main>
 <section class="container" id="how"><div class="guide"><h2>⚙️ إضافة الكتب</h2><p>يمكن لصاحب كلمة المرور إضافة كتاب، وبعد نجاح الرفع يظهر الكتاب لجميع الزوار مباشرة.</p></div></section>
 <section class="container" id="seo-content"><div class="guide"><h2>مكتبة الطالب الدحيح للكتب والمذكرات التعليمية</h2><p>مكتبة الطالب الدحيح هي مكتبة تعليمية مجانية للطلاب، تجمع الكتب والمذكرات والمراجع والملفات الدراسية في مكان واحد، وتساعد على البحث والوصول إلى المصادر التعليمية بسهولة.</p><h3>المواد والمجالات المتاحة</h3><p>يمكنك تصفح مواد مثل الرياضيات، اللغة العربية، التاريخ، اللغة الإنجليزية، الفيزياء، البرمجة، الفرنسية، الكيمياء، الفلسفة وغيرها من المواد التعليمية.</p><p><a href="/about" style="color:#8eabff;font-weight:bold">تعرف على مكتبة الطالب الدحيح وأهدافها</a> أو <a href="#library" style="color:#8eabff;font-weight:bold">تصفح الكتب والمذكرات</a>.</p></div></section>
-<footer class="site-footer" id="site-footer">
-  <div class="footer-pullzone">
-    <span class="cord-hint">اسحب الحبل لإضاءة الركن ✦</span>
-    <button class="footer-cord" id="footerCord" type="button" aria-expanded="false" aria-controls="footerReveal" aria-label="اسحب الحبل لإظهار صورة المطور">
-      <span class="cord-thread"></span><span class="cord-grip"><span></span></span>
-    </button>
-  </div>
-  <div class="footer-reveal" id="footerReveal" aria-hidden="true">
-    <div class="footer-profile">
-      <div class="footer-portrait-frame"><img src="./assets/moaaz-portrait.webp?v=20261209" alt="صورة منشئ مكتبة الطالب" loading="lazy"></div>
-      <div class="footer-profile-copy">
-        <span class="footer-eyebrow">من وراء المكتبة</span>
-        <h3>مكتبة الطالب</h3>
-        <p>المعرفة تبدأ بفكرة… وتكبر بالاكتشاف.</p>
-        <b class="footer-credit">Developed by moaaz amer ✦</b>
-        <a class="contact-whatsapp" href="https://wa.me/201124659474" target="_blank" rel="noopener noreferrer">💬 تواصل مع المنشئ عبر واتساب</a>
-        <a class="footer-about-link" href="/about">عن مكتبة الطالب الدحيح</a>
-      </div>
-    </div>
-  </div>
-  <div class="footer-bottom">© 2026 مكتبة الطالب الدحيح</div>
+<footer class="site-footer" id="site-footer"><div class="footer-bottom">© 2026 مكتبة الطالب الدحيح</div>
 </footer>
 <div class="upload-modal" id="uploadModal"><div class="upload-box"><h3>🔐 إضافة كتاب</h3><div id="gate"><p>أدخل كلمة المرور للمتابعة.</p><input id="uploadPassword" type="password" placeholder="كلمة المرور"><div class="upload-actions"><button class="primary" onclick="verifyUploadPassword()">متابعة</button><button class="danger" onclick="closeUpload()">إلغاء</button></div></div><div id="uploadForm" style="display:none"><label>ملف PDF (اختياري)</label><input id="bookFile" type="file" accept="application/pdf"><label>رابط الكتاب (اختياري)</label><input id="bookExternalUrl" type="url" placeholder="https://..."><label>صورة الغلاف (اختياري)</label><input id="bookCover" type="file" accept="image/*"><label>اسم الكتاب</label><input id="bookTitle" placeholder="اسم الكتاب"><label>التصنيف</label><select id="bookSubject"><option>رياضيات</option><option>عربي</option><option>تاريخ</option><option>إنجليزي</option><option>فيزياء</option><option>برمجة</option><option>فرنسية</option><option>كيمياء</option><option>فلسفة</option><option>علوم</option><option>أخرى</option></select><label>وصف مختصر</label><input id="bookDescription" placeholder="وصف الكتاب"><div class="upload-actions"><button class="primary" id="uploadBtn" onclick="uploadBook()">☁️ رفع الكتاب</button><button class="danger" id="uploadCancelBtn" onclick="closeUpload()">إلغاء</button></div><div class="progress-wrap" id="uploadProgress"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-info"><span id="progressPercent">0%</span><span id="progressRemaining">متبقي 100%</span></div></div><p id="uploadStatus" class="hint"></p></div></div></div>
 <div class="pdf-modal" id="pdfModal"><div class="pdf-top"><strong id="pdfTitle">عرض الكتاب</strong><button onclick="closePDF()">✕ إغلاق</button></div><iframe class="pdf-frame" id="pdfFrame"></iframe></div>
@@ -410,13 +390,4 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 (()=>{const input=document.getElementById('search');if(input)input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(typeof doSearch==='function')doSearch();document.getElementById('library')?.scrollIntoView({behavior:'smooth',block:'start'})}});const grid=document.getElementById('bookGrid');if(grid){const observer=new MutationObserver(()=>{grid.querySelectorAll('.card').forEach(card=>{card.setAttribute('tabindex','0');card.setAttribute('role','button');const title=card.querySelector('h3')?.textContent;if(title)card.setAttribute('aria-label','تفاصيل الكتاب: '+title)})});observer.observe(grid,{childList:true})}})();
 </script>
 
-<script id="pull-cord-footer-script">
-(()=>{const cord=document.getElementById('footerCord'),footer=document.getElementById('site-footer'),panel=document.getElementById('footerReveal');if(!cord||!footer||!panel)return;let startY=0,pulling=false,suppressClick=false;
-const toggle=()=>{const lit=footer.classList.toggle('is-lit');cord.setAttribute('aria-expanded',String(lit));panel.setAttribute('aria-hidden',String(!lit));cord.classList.add('is-pulled');setTimeout(()=>cord.classList.remove('is-pulled'),260)};
-cord.addEventListener('pointerdown',e=>{pulling=true;startY=e.clientY;cord.setPointerCapture?.(e.pointerId);cord.classList.add('is-pulled')});
-cord.addEventListener('pointerup',e=>{if(!pulling)return;pulling=false;const distance=Math.abs(e.clientY-startY);cord.classList.remove('is-pulled');if(distance>5||e.pointerType==='mouse'||e.pointerType==='touch'){suppressClick=true;toggle()}});
-cord.addEventListener('pointercancel',()=>{pulling=false;cord.classList.remove('is-pulled')});
-cord.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();return}toggle()});
-})();
-</script>
 </body></html>
