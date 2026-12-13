@@ -358,7 +358,7 @@ body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{backgrou
 .dev-lamp .lamp-glow{position:absolute;z-index:0;left:-65px;bottom:-5px;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#ffdfa044 0,#f6c85a1a 38%,transparent 70%);opacity:0;transition:opacity .7s;pointer-events:none}
 .dev-lamp.lit .lamp-glow,.dev-lamp.lit .lamp-beam{opacity:1}.dev-lamp.lit .lamp-inner{opacity:1;filter:blur(0);box-shadow:0 0 22px 8px #ffe28b}
 .dev-cord-anchor{position:absolute;z-index:8;left:119px;bottom:277px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#8ca3b2 45%,#233a4d 75%);box-shadow:0 2px 4px #0008}
-.dev-cord{position:absolute;z-index:9;left:124px;bottom:170px;width:3px;height:108px;transform-origin:top center;touch-action:none;cursor:grab;background:linear-gradient(90deg,#6d8493,#f5e3b7,#657c8b);border-radius:4px;box-shadow:0 0 5px #ffe6a633;transform:translate3d(var(--cord-x,0px),var(--cord-y,0px),0) rotate(var(--cord-angle,0deg));will-change:transform}
+.dev-cord{position:absolute;z-index:9;left:124px;bottom:170px;width:3px;height:108px;transform-origin:top center;touch-action:none;cursor:grab;background:linear-gradient(90deg,#6d8493,#f5e3b7,#657c8b);border-radius:4px;box-shadow:0 0 5px #ffe6a633;transform:translate3d(var(--cord-x,0px),0,0) rotate(var(--cord-angle,0deg)) scaleY(var(--cord-stretch,1));will-change:transform;transform-origin:top center}
 .dev-cord:after{content:"";position:absolute;bottom:-13px;left:-7px;width:17px;height:24px;border-radius:7px 7px 10px 10px;background:linear-gradient(90deg,#6b4825,#f8dfa0 35%,#a87937 70%,#543a21);box-shadow:inset 0 2px 3px #fff8,0 4px 8px #0008}
 .dev-cord:before{content:"";position:absolute;bottom:-3px;left:-4px;width:11px;height:7px;border-radius:50%;background:#f5d995}
 .dev-cord:active{cursor:grabbing}
@@ -472,18 +472,20 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 
 <script id="developer-lamp-interaction">
 (()=>{const section=document.getElementById('developer-corner'),lamp=document.getElementById('devLamp'),cord=document.getElementById('devCord'),reset=document.getElementById('devReset');if(!section||!lamp||!cord)return;
-let dragging=false,startX=0,startY=0,lastX=0,lastY=0,lastTime=0,x=0,y=0,vx=0,vy=0,raf=0,lit=false;
+let dragging=false,startX=0,startY=0,lastX=0,lastY=0,lastTime=0,x=0,y=0,vx=0,vy=0,raf=0,lit=false,windPhase=0,lastFrame=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function render(){const angle=Math.atan2(x,Math.max(40,108+y))*180/Math.PI;cord.style.setProperty('--cord-x',x.toFixed(1)+'px');cord.style.setProperty('--cord-y',y.toFixed(1)+'px');cord.style.setProperty('--cord-angle',clamp(angle,-62,62).toFixed(1)+'deg')}
+function render(){const angle=Math.atan2(x,108+y)*180/Math.PI;cord.style.setProperty('--cord-x',x.toFixed(2)+'px');cord.style.setProperty('--cord-angle',clamp(angle,-48,48).toFixed(2)+'deg');cord.style.setProperty('--cord-stretch',clamp(1+y/260,.88,1.58).toFixed(3))}
 function setLight(on){lit=on;lamp.classList.toggle('lit',on);section.classList.toggle('revealed',on);if(reset)reset.textContent=on?'إطفاء المصباح':'إضاءة المصباح'}
-function animate(){cancelAnimationFrame(raf);const tick=()=>{const ax=-.075*x-.16*vx,ay=-.095*y-.19*vy;vx+=ax;vy+=ay;x+=vx;y+=vy;if(Math.abs(x)<.25&&Math.abs(y)<.25&&Math.abs(vx)<.25&&Math.abs(vy)<.25){x=y=vx=vy=0;render();return}render();raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
-cord.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;lastX=e.clientX;lastY=e.clientY;lastTime=performance.now();vx=vy=0;cancelAnimationFrame(raf);cord.setPointerCapture(e.pointerId);e.preventDefault()});
-cord.addEventListener('pointermove',e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime),dx=e.clientX-lastX,dy=e.clientY-lastY;vx=dx/dt*16;vy=dy/dt*16;lastX=e.clientX;lastY=e.clientY;lastTime=now;x=clamp(e.clientX-startX,-125,125);y=clamp(e.clientY-startY,-100,155);render()});
-function release(){if(!dragging)return;dragging=false;const distance=Math.hypot(x,y);if(distance>22)setLight(!lit);vx=clamp(vx*1.18,-24,24);vy=clamp(vy*1.18,-24,24);if(distance>0){if(Math.abs(vx)+Math.abs(vy)<3){vx=-x*.12;vy=-y*.12}}animate()}
+function frame(t){const dt=Math.min(2,(t-(lastFrame||t))/16.67);lastFrame=t;windPhase+=.018*dt;
+if(!dragging){const windX=Math.sin(windPhase)*.34+Math.sin(windPhase*.47+1.7)*.19;const windY=Math.sin(windPhase*.73+2.1)*.12;const ax=-.052*x-.105*vx+windX,ay=-.038*y-.105*vy+windY;vx+=ax*dt;vy+=ay*dt;x=clamp(x+vx*dt,-58,58);y=clamp(y+vy*dt,-24,118);if(Math.abs(x)<.04&&Math.abs(vx)<.04)x*=.98;if(Math.abs(y)<.04&&Math.abs(vy)<.04)y*=.98;render()}
+raf=requestAnimationFrame(frame)}
+cord.addEventListener('pointerdown',e=>{dragging=true;startX=e.clientX;startY=e.clientY;lastX=e.clientX;lastY=e.clientY;lastTime=performance.now();vx=vy=0;cord.setPointerCapture(e.pointerId);e.preventDefault()});
+cord.addEventListener('pointermove',e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime),dx=e.clientX-lastX,dy=e.clientY-lastY;vx=dx/dt*16;vy=dy/dt*16;lastX=e.clientX;lastY=e.clientY;lastTime=now;x=clamp(e.clientX-startX,-105,105);y=clamp(e.clientY-startY,-20,145);render()});
+function release(){if(!dragging)return;dragging=false;const distance=Math.hypot(x,y);if(distance>22)setLight(!lit);vx=clamp(vx*1.22,-28,28);vy=clamp(vy*1.22,-28,28);if(distance>0&&Math.abs(vx)+Math.abs(vy)<3){vx=-x*.16;vy=-y*.13}}
 cord.addEventListener('pointerup',release);cord.addEventListener('pointercancel',release);
-cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();x=0;y=85;render();setLight(!lit);vy=-18;animate()}});
+cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();y=78;vy=-18;setLight(!lit)}});
 reset?.addEventListener('click',()=>setLight(!lit));
-render();
+render();raf=requestAnimationFrame(frame);
 })();
 </script>
 </body></html>
