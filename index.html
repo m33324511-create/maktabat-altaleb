@@ -517,6 +517,46 @@ body.light .dev-social a{background:#fff;box-shadow:0 5px 18px #263b501c}
 }
 body.light .dev-portrait-wrap:before{background:radial-gradient(ellipse at 50% 52%,#4ba9d52b 0,#e3b95b1c 40%,transparent 72%)}
 @media(max-width:600px){.dev-portrait-wrap:before{inset:4% -18% 0}}
+
+/* Majestic developer portrait showcase */
+#developer-corner .dev-stage{isolation:isolate}
+.dev-portrait-wrap{
+ isolation:isolate;z-index:2;
+ background:
+  radial-gradient(circle at 12% 24%,#fff4c8 0 1px,transparent 2px),
+  radial-gradient(circle at 88% 31%,#8cecff 0 1.5px,transparent 3px),
+  radial-gradient(circle at 9% 72%,#f3d58a 0 1.5px,transparent 3px),
+  radial-gradient(circle at 91% 76%,#8cecff 0 1px,transparent 2px);
+}
+.dev-portrait-wrap:after{
+ content:"";position:absolute;z-index:0;inset:-17px -15px -8px;
+ border-radius:48% 48% 42% 42%;
+ border:1px solid #8beaff88;
+ box-shadow:0 0 0 5px #56d9f510,0 0 24px #48d9ff66,inset 0 0 25px #48d9ff20;
+ background:linear-gradient(145deg,#f7df9b55,transparent 22%,transparent 72%,#55dff955);
+ pointer-events:none;
+ animation:devAuraPulse 4.5s ease-in-out infinite;
+}
+.dev-portrait-wrap img{z-index:2;filter:drop-shadow(0 0 12px #7ceaff55) drop-shadow(0 0 28px #f0c97944)}
+.dev-portrait-wrap:before{
+ z-index:1;inset:-28px -34px -18px;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 48%,#5ce5ff55 0,#f3cf7b35 38%,#368fb52a 56%,transparent 73%);
+ filter:blur(27px);
+}
+#developer-corner.revealed .dev-portrait-wrap:after{animation:devAuraPulse 4.5s ease-in-out infinite,devAuraTurn 24s linear infinite}
+#developer-corner.revealed .dev-portrait-wrap{filter:drop-shadow(0 0 25px #4bdcff55) drop-shadow(0 18px 30px #0008)}
+@keyframes devAuraPulse{0%,100%{opacity:.58;box-shadow:0 0 0 4px #56d9f510,0 0 18px #48d9ff44,inset 0 0 18px #48d9ff12}50%{opacity:1;box-shadow:0 0 0 8px #56d9f51c,0 0 38px #48d9ff99,inset 0 0 32px #48d9ff30}}
+@keyframes devAuraTurn{to{transform:rotate(360deg)}}
+.dev-credit{ text-shadow:0 0 18px #5adcf766;letter-spacing:3px}
+.dev-credit strong{font-size:clamp(22px,3vw,28px);text-shadow:0 0 18px #e8c36b88,0 0 36px #e8c36b44}
+.dev-social a{position:relative;overflow:visible;box-shadow:0 0 18px currentColor, inset 0 0 12px #ffffff18;transition:transform .3s,box-shadow .3s}
+.dev-social a:hover{transform:translateY(-7px) scale(1.13);box-shadow:0 0 28px currentColor,0 0 48px currentColor}
+body.light .dev-portrait-wrap:after{border-color:#3d9dbb88;box-shadow:0 0 0 5px #56d9f510,0 0 25px #48b9d966,inset 0 0 24px #48b9d920}
+@media(max-width:600px){
+ .dev-portrait-wrap:after{inset:-12px -10px -5px}
+ .dev-portrait-wrap:before{inset:-20px -24px -15px}
+}
+@media(prefers-reduced-motion:reduce){.dev-portrait-wrap:after{animation:none!important}}
 </style>
 
 </body></html>
