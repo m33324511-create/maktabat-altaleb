@@ -336,6 +336,42 @@ body.light .book-detail-panel{background:#fff!important;color:#1b2e4b!important}
 body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{background:#fff;color:#1b3046;border-color:#c6ddeb}body.light .exam-panel input,body.light .exam-panel select,body.light .exam-panel textarea,body.light .exam-modal input,body.light .exam-modal textarea{background:#f5f8fc;color:#1b3046;border-color:#cad8e6}body.light .exam-question-builder,body.light .exam-q{background:#f2f7fb;border-color:#d8e3ed}body.light .exam-card h3{color:#183a56}body.light .exam-q label{color:#314d67}body.light .exam-modal{background:#0009}
 @media(max-width:620px){.exam-panel{padding:15px}.exam-question-builder .exam-grid{grid-template-columns:1fr}.exam-modal-box{padding:14px}.exam-area{margin:28px auto}}
 </style>
+<style id="developer-corner-styles">
+/* Developer corner — interactive pull-cord lamp */
+#developer-corner{position:relative;max-width:1180px;margin:70px auto 0;padding:55px 22px 65px;overflow:hidden;text-align:center;isolation:isolate}
+#developer-corner:before{content:"";position:absolute;inset:12% 8%;z-index:-1;border:1px solid #56d9f522;border-radius:38px;background:radial-gradient(ellipse at 50% 30%,#1b789b24,transparent 68%)}
+#developer-corner .dev-kicker{color:#67dff4;font-size:12px;letter-spacing:3px;font-weight:800}
+#developer-corner h2{margin:8px 0;color:#f4d58e;font-size:clamp(25px,4vw,36px)}
+#developer-corner .dev-sub{margin:0 auto 28px;color:#a9c2d8;max-width:560px}
+.dev-stage{position:relative;min-height:390px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,5vw,65px);max-width:760px;margin:auto;padding:25px 20px 0}
+.dev-lamp{position:relative;width:190px;height:310px;flex:0 0 190px;filter:drop-shadow(0 18px 24px #0008)}
+.dev-lamp .lamp-base{position:absolute;bottom:5px;left:31px;width:128px;height:22px;border-radius:50%;background:linear-gradient(#627b8c,#172b3d 70%);box-shadow:0 8px 15px #0008}
+.dev-lamp .lamp-stem{position:absolute;bottom:20px;left:92px;width:9px;height:155px;border-radius:9px;background:linear-gradient(90deg,#536d7d,#d6e3e8,#3b5365);transform:rotate(-4deg);transform-origin:bottom}
+.dev-lamp .lamp-joint{position:absolute;left:74px;bottom:167px;width:43px;height:12px;border-radius:10px;background:linear-gradient(#dce8e9,#617b89)}
+.dev-lamp .lamp-shade{position:absolute;left:22px;bottom:170px;width:148px;height:92px;background:linear-gradient(145deg,#f4d58e,#a87530 65%,#69451f);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:16px 16px 24px 24px;box-shadow:inset 0 4px 9px #fff8}
+.dev-lamp .lamp-shade:after{content:"";position:absolute;inset:auto 10% 0;height:8px;background:#ffe9a8;border-radius:50%;filter:blur(5px)}
+.dev-lamp .lamp-glow{position:absolute;left:-42px;bottom:82px;width:270px;height:235px;background:radial-gradient(ellipse,#ffe7a45c 0, #f8cf6a20 38%,transparent 72%);opacity:0;transition:opacity .7s;pointer-events:none}
+.dev-lamp.lit .lamp-glow{opacity:1}
+.dev-cord{position:absolute;left:105px;bottom:164px;width:2px;height:82px;background:linear-gradient(#f8dda2,#b68b4a);transform-origin:top;touch-action:none;cursor:grab;z-index:4}
+.dev-cord:after{content:"";position:absolute;bottom:-9px;left:-6px;width:14px;height:18px;border-radius:8px 8px 10px 10px;background:linear-gradient(90deg,#9a6b2e,#ffe3a0,#a16e2b);box-shadow:0 2px 8px #0007}
+.dev-cord:active{cursor:grabbing}
+.dev-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#8eaac0;font-size:12px}
+.dev-portrait-wrap{position:relative;width:min(260px,42vw);height:330px;display:flex;align-items:flex-end;justify-content:center;opacity:.2;transform:translateY(22px) scale(.96);transition:opacity .8s,transform .8s;filter:drop-shadow(0 0 25px #f0c97930)}
+.dev-portrait-wrap:before{content:"";position:absolute;inset:15% 0 0;border-radius:48% 48% 22px 22px;background:radial-gradient(ellipse,#f0c97935,transparent 68%);filter:blur(16px)}
+.dev-portrait-wrap img{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;opacity:0;transition:opacity .8s}
+.dev-portrait-wrap .dev-placeholder{position:relative;z-index:1;width:190px;height:240px;border:1px dashed #64d7ef66;border-radius:90px 90px 22px 22px;display:grid;place-items:center;color:#72dff2;font-size:58px;background:#11273a88}
+#developer-corner.revealed .dev-portrait-wrap{opacity:1;transform:translateY(0) scale(1)}
+#developer-corner.revealed .dev-portrait-wrap img{opacity:1}
+#developer-corner.revealed .dev-portrait-wrap .dev-placeholder{display:none}
+.dev-credit{margin-top:25px;color:#c4d4e4;font-size:14px;letter-spacing:1px}
+.dev-credit strong{display:block;margin-top:5px;color:#f0cf83;font-size:19px;letter-spacing:.4px}
+#developer-corner .dev-reset{margin-top:14px;border:1px solid #59d9f566;border-radius:12px;padding:9px 16px;background:#0d2638;color:#aeefff;cursor:pointer}
+#developer-corner .dev-reset:hover{background:#143c53}
+body.light #developer-corner:before{background:radial-gradient(ellipse at 50% 30%,#69c7df1c,transparent 68%);border-color:#6caec533}
+body.light #developer-corner h2{color:#87601a}body.light #developer-corner .dev-sub,body.light .dev-credit{color:#52677d}
+@media(max-width:560px){#developer-corner{padding:40px 12px}.dev-stage{min-height:330px;gap:0;padding-inline:0}.dev-lamp{transform:scale(.78);transform-origin:bottom center;margin-inline:-20px}.dev-portrait-wrap{height:270px;width:42vw;margin-inline:-8px}.dev-hint{bottom:0;font-size:11px}}
+@media(prefers-reduced-motion:reduce){.dev-portrait-wrap,.dev-lamp .lamp-glow{transition:none}}
+</style>
 </head>
 <body>
 <header class="site-header"><nav class="nav-shell"><a class="brand" href="/" aria-label="مكتبة الطالب الدحيح - الرئيسية"><span class="brand-mark">م</span><span class="brand-copy"><strong>مكتبة الطالب</strong><small>مساحتك للمعرفة</small></span></a><div class="nav-links"><a href="/" aria-label="الرئيسية">الرئيسية</a><a href="#library">تصفح الكتب</a><a href="#how">كيف تعمل المكتبة؟</a><a href="./exams.html">الامتحانات الإلكترونية</a><a href="/about">عن المكتبة</a></div><div class="nav-actions"><button class="theme" id="themeBtn" onclick="toggleTheme()" aria-label="تغيير المظهر">☀️</button><a class="nav-cta" href="#library">اكتشف المكتبة <span>←</span></a></div></nav></header>
@@ -348,6 +384,25 @@ body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{backgrou
 
 
 <section class="container" id="seo-content"><div class="guide"><h2>مكتبة الطالب الدحيح للكتب والمذكرات التعليمية</h2><p>مكتبة الطالب الدحيح هي مكتبة تعليمية مجانية للطلاب، تجمع الكتب والمذكرات والمراجع والملفات الدراسية في مكان واحد، وتساعد على البحث والوصول إلى المصادر التعليمية بسهولة.</p><h3>المواد والمجالات المتاحة</h3><p>يمكنك تصفح مواد مثل الرياضيات، اللغة العربية، التاريخ، اللغة الإنجليزية، الفيزياء، البرمجة، الفرنسية، الكيمياء، الفلسفة وغيرها من المواد التعليمية.</p><p><a href="/about" style="color:#8eabff;font-weight:bold">تعرف على مكتبة الطالب الدحيح وأهدافها</a> أو <a href="#library" style="color:#8eabff;font-weight:bold">تصفح الكتب والمذكرات</a>.</p></div></section>
+
+<section id="developer-corner" aria-label="ركن المطور">
+ <span class="dev-kicker">BEHIND THE LIBRARY</span>
+ <h2>ركن المطوّر</h2>
+ <p class="dev-sub">كل فكرة تبدأ بشرارة… اسحب حبل المصباح لتكتشف من يقف خلف مكتبة الطالب.</p>
+ <div class="dev-stage">
+  <div class="dev-lamp" id="devLamp" aria-label="مصباح مكتبي">
+   <div class="lamp-glow"></div><div class="lamp-shade"></div><div class="lamp-joint"></div><div class="lamp-stem"></div><div class="lamp-base"></div>
+   <div class="dev-cord" id="devCord" role="button" tabindex="0" aria-label="اسحب حبل المصباح لإضاءته"></div>
+   <span class="dev-hint">اسحب الحبل لأسفل</span>
+  </div>
+  <div class="dev-portrait-wrap">
+   <img src="./assets/moaaz-developer.webp" alt="صورة مطوّر مكتبة الطالب" onerror="this.style.display='none'">
+   <div class="dev-placeholder" aria-hidden="true">✦</div>
+  </div>
+ </div>
+ <div class="dev-credit">DESIGNED & DEVELOPED BY<strong>moaaz amer</strong></div>
+ <button class="dev-reset" id="devReset" type="button">إطفاء المصباح</button>
+</section>
 <footer class="site-footer" id="site-footer"><div class="footer-bottom">© 2026 مكتبة الطالب الدحيح</div>
 </footer>
 <div class="upload-modal" id="uploadModal"><div class="upload-box"><h3>🔐 إضافة كتاب</h3><div id="gate"><p>أدخل كلمة المرور للمتابعة.</p><input id="uploadPassword" type="password" placeholder="كلمة المرور"><div class="upload-actions"><button class="primary" onclick="verifyUploadPassword()">متابعة</button><button class="danger" onclick="closeUpload()">إلغاء</button></div></div><div id="uploadForm" style="display:none"><label>ملف PDF (اختياري)</label><input id="bookFile" type="file" accept="application/pdf"><label>رابط الكتاب (اختياري)</label><input id="bookExternalUrl" type="url" placeholder="https://..."><label>صورة الغلاف (اختياري)</label><input id="bookCover" type="file" accept="image/*"><label>اسم الكتاب</label><input id="bookTitle" placeholder="اسم الكتاب"><label>التصنيف</label><select id="bookSubject"><option>رياضيات</option><option>عربي</option><option>تاريخ</option><option>إنجليزي</option><option>فيزياء</option><option>برمجة</option><option>فرنسية</option><option>كيمياء</option><option>فلسفة</option><option>علوم</option><option>أخرى</option></select><label>وصف مختصر</label><input id="bookDescription" placeholder="وصف الكتاب"><div class="upload-actions"><button class="primary" id="uploadBtn" onclick="uploadBook()">☁️ رفع الكتاب</button><button class="danger" id="uploadCancelBtn" onclick="closeUpload()">إلغاء</button></div><div class="progress-wrap" id="uploadProgress"><div class="progress-track"><div class="progress-bar" id="progressBar"></div></div><div class="progress-info"><span id="progressPercent">0%</span><span id="progressRemaining">متبقي 100%</span></div></div><p id="uploadStatus" class="hint"></p></div></div></div>
@@ -401,4 +456,18 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 
 
 
+
+<script id="developer-lamp-interaction">
+(()=>{const section=document.getElementById('developer-corner'),lamp=document.getElementById('devLamp'),cord=document.getElementById('devCord'),reset=document.getElementById('devReset');if(!section||!lamp||!cord)return;let start=0,drag=false;
+function on(){lamp.classList.add('lit');section.classList.add('revealed');}
+function off(){lamp.classList.remove('lit');section.classList.remove('revealed');}
+cord.addEventListener('pointerdown',e=>{drag=true;start=e.clientY;cord.setPointerCapture?.(e.pointerId);e.preventDefault()});
+cord.addEventListener('pointermove',e=>{if(drag&&e.clientY-start>32){on();drag=false}});
+cord.addEventListener('pointerup',()=>{if(drag){on();drag=false}});
+cord.addEventListener('pointercancel',()=>drag=false);
+cord.addEventListener('click',on);
+cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();on()}});
+reset?.addEventListener('click',off);
+})();
+</script>
 </body></html>
