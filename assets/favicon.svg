@@ -1,23 +1,20 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="مكتبة الطالب">
 <defs>
- <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#07152f"/><stop offset="1" stop-color="#102b55"/></linearGradient>
- <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd83d"/><stop offset="1" stop-color="#ffb300"/></linearGradient>
+ <linearGradient id="navy" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#183b60"/><stop offset="1" stop-color="#071a2c"/></linearGradient>
+ <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#63d9ee"/><stop offset="1" stop-color="#287fb5"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f5dc9b"/><stop offset="1" stop-color="#c99a45"/></linearGradient>
+ <linearGradient id="paper" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#dce8ed"/></linearGradient>
 </defs>
-<rect x="8" y="8" width="496" height="496" rx="92" fill="url(#bg)" stroke="#1769e8" stroke-width="12"/>
-<circle cx="256" cy="220" r="164" fill="none" stroke="url(#gold)" stroke-width="10"/>
-<!-- graduation cap -->
-<path d="M125 145 L256 98 L387 145 L256 192 Z" fill="#2469d8" stroke="#081329" stroke-width="10" stroke-linejoin="round"/>
-<path d="M170 158 V205 Q256 245 342 205 V158" fill="#17499d" stroke="#081329" stroke-width="10"/>
-<path d="M356 143 Q389 151 389 181 V207" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round"/>
-<circle cx="389" cy="215" r="9" fill="#ffd83d"/>
-<path d="M389 224 C376 246 376 265 389 283 C402 265 402 246 389 224Z" fill="url(#gold)"/>
-<!-- books -->
-<rect x="105" y="265" width="302" height="52" rx="14" fill="#e53935" stroke="#081329" stroke-width="9"/>
-<rect x="92" y="319" width="328" height="55" rx="14" fill="#12b8aa" stroke="#081329" stroke-width="9"/>
-<rect x="108" y="376" width="296" height="52" rx="14" fill="#1f73dc" stroke="#081329" stroke-width="9"/>
-<path d="M135 281 H376 M123 336 H390 M139 393 H372" stroke="#f8f1dc" stroke-width="8" opacity=".9"/>
-<!-- open book -->
-<path d="M82 414 Q165 389 256 435 Q347 389 430 414 L430 472 Q344 447 256 484 Q168 447 82 472Z" fill="#f7f3e8" stroke="#0b1730" stroke-width="10"/>
-<path d="M256 435 V480" stroke="#1b4fa2" stroke-width="7"/>
-<text x="256" y="462" text-anchor="middle" font-family="Tahoma,Arial,sans-serif" font-size="26" font-weight="700" fill="#ffbd16" direction="rtl">الطالب الدحيح</text>
-</svg>
+<g stroke-linejoin="round">
+ <path d="M95 285V169q0-13 13-13h60q13 0 13 13v135H95z" fill="url(#navy)" stroke="#5c9dbb" stroke-width="5"/>
+ <path d="M172 303V119q0-13 13-13h68q13 0 13 13v184z" fill="url(#blue)" stroke="#b4eaf0" stroke-width="5"/>
+ <path d="M258 300V157q0-13 13-13h59q13 0 13 13v143z" fill="url(#navy)" stroke="#5c9dbb" stroke-width="5"/>
+ <path d="M106 194h64M106 210h64M184 145h73M184 162h73M270 181h64M270 197h64" stroke="url(#gold)" stroke-width="7" stroke-linecap="round"/>
+ <path d="M353 90q-3-34 31-47 31-12 55 10l-35 67z" fill="url(#navy)" stroke="#4c8fb4" stroke-width="5"/>
+ <path d="M369 110l-31 45-34 24 18 18 42-22 35-47z" fill="none" stroke="url(#navy)" stroke-width="13" stroke-linecap="round"/>
+ <path d="M305 170l-30 42 73 18 32-44z" fill="url(#gold)" stroke="#f4dfa9" stroke-width="4"/>
+ <path d="M256 285c-48-42-103-51-164-34v113c63-15 116-4 164 34 48-38 101-49 164-34V251c-61-17-116-8-164 34z" fill="url(#paper)" stroke="#c7dce5" stroke-width="7"/>
+ <path d="M256 285v113M102 272c55-12 104-3 154 31M410 272c-55-12-104-3-154 31" fill="none" stroke="#8daebd" stroke-width="5" stroke-linecap="round"/>
+ <path d="M110 295c48-9 92-1 132 22M110 318c48-9 92-1 132 22M402 295c-48-9-92-1-132 22M402 318c-48-9-92-1-132 22" fill="none" stroke="#c4d6dd" stroke-width="4" stroke-linecap="round"/>
+ <path d="M91 364c65-17 116-5 165 32 49-37 100-49 165-32" fill="none" stroke="url(#gold)" stroke-width="9" stroke-linecap="round"/>
+</g></svg>
