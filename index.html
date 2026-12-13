@@ -506,4 +506,17 @@ render();raf=requestAnimationFrame(frame);
 body.light .dev-social a{background:#fff;box-shadow:0 5px 18px #263b501c}
 @media(max-width:600px){.dev-social a{width:42px;height:42px}}
 </style>
+
+<style id="developer-portrait-soft-edges">
+/* Feather the portrait edges so it blends naturally into the lamp scene. */
+.dev-portrait-wrap{isolation:isolate;filter:drop-shadow(0 0 24px #59d9f52b) drop-shadow(0 12px 22px #0005)}
+.dev-portrait-wrap:before{inset:5% -12% 0;border-radius:50%;background:radial-gradient(ellipse at 50% 52%,#59d9f52b 0, #f0c97920 38%,transparent 72%);filter:blur(24px)}
+.dev-portrait-wrap img{
+ -webkit-mask-image:radial-gradient(ellipse 78% 88% at 50% 48%,#000 58%,rgba(0,0,0,.96) 69%,rgba(0,0,0,.55) 83%,transparent 100%);
+ mask-image:radial-gradient(ellipse 78% 88% at 50% 48%,#000 58%,rgba(0,0,0,.96) 69%,rgba(0,0,0,.55) 83%,transparent 100%);
+}
+body.light .dev-portrait-wrap:before{background:radial-gradient(ellipse at 50% 52%,#4ba9d52b 0,#e3b95b1c 40%,transparent 72%)}
+@media(max-width:600px){.dev-portrait-wrap:before{inset:4% -18% 0}}
+</style>
+
 </body></html>
