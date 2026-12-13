@@ -411,6 +411,11 @@ body.light #developer-corner h2{color:#87601a}body.light #developer-corner .dev-
    <div class="dev-placeholder" aria-hidden="true">✦</div>
   </div>
  </div>
+ <nav class="dev-social" aria-label="روابط التواصل">
+  <a href="https://wa.me/" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.6 8.6 0 0 1-12.7 7.5L3 20.5l1.3-4.6a8.6 8.6 0 1 1 16.2-4.1ZM12 4.8a7 7 0 0 0-6 10.6l.2.4-.7 2.4 2.5-.7.4.2A7 7 0 1 0 12 4.8Zm3.9 10.1c-.2.5-1.1 1-1.6 1.1-.4.1-.9.1-1.5-.1-2.2-.8-3.6-2.9-3.7-3-.1-.1-.9-1.2-.9-2.2s.5-1.5.7-1.7c.2-.2.4-.2.6-.2h.4c.1 0 .3 0 .4.3l.6 1.4c.1.2.1.3 0 .5l-.3.4-.3.3c-.1.1-.2.2-.1.4.1.2.5.9 1.1 1.4.8.7 1.5.9 1.7 1 .2.1.3.1.4-.1l.6-.7c.1-.2.3-.2.5-.1l1.3.6c.2.1.3.2.4.3 0 .1 0 .5-.2.8Z"/></svg></a>
+  <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.7V3.7c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2H7.3V13h2.8v8h3.4Z"/></svg></a>
+  <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 8.4a6.4 6.4 0 0 1-4-1.4v7.1a5.7 5.7 0 1 1-5-5.6v3.1a2.7 2.7 0 1 0 2 2.6V2.8h3a3.5 3.5 0 0 0 4 3.3v2.3Z"/></svg></a>
+ </nav>
  <div class="dev-credit">DESIGNED & DEVELOPED BY<strong>moaaz amer</strong></div>
  <button class="dev-reset" id="devReset" type="button">إطفاء المصباح</button>
 </section>
@@ -488,4 +493,17 @@ reset?.addEventListener('click',()=>setLight(!lit));
 render();raf=requestAnimationFrame(frame);
 })();
 </script>
+
+<style id="developer-social-polish">
+.dev-social{display:flex;justify-content:center;align-items:center;gap:15px;margin:18px auto 0;opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;transition:opacity .65s,transform .65s,max-height .65s}
+#developer-corner.revealed .dev-social{opacity:1;transform:translateY(0);max-height:70px}
+.dev-social a{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:#0c2034;border:1px solid #ffffff20;box-shadow:0 5px 18px #0005;transition:transform .25s,box-shadow .25s}
+.dev-social a:hover{transform:translateY(-5px) scale(1.08);box-shadow:0 0 20px currentColor}
+.dev-social svg{width:23px;height:23px;fill:currentColor}
+.dev-social a:nth-child(1){color:#35dc83;border-color:#35dc8366}
+.dev-social a:nth-child(2){color:#4d9cff;border-color:#4d9cff66}
+.dev-social a:nth-child(3){color:#ff5a9c;border-color:#ff5a9c66}
+body.light .dev-social a{background:#fff;box-shadow:0 5px 18px #263b501c}
+@media(max-width:600px){.dev-social a{width:42px;height:42px}}
+</style>
 </body></html>
