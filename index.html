@@ -337,40 +337,46 @@ body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{backgrou
 @media(max-width:620px){.exam-panel{padding:15px}.exam-question-builder .exam-grid{grid-template-columns:1fr}.exam-modal-box{padding:14px}.exam-area{margin:28px auto}}
 </style>
 <style id="developer-corner-styles">
-/* Developer corner — interactive pull-cord lamp */
-#developer-corner{position:relative;max-width:1180px;margin:70px auto 0;padding:55px 22px 65px;overflow:hidden;text-align:center;isolation:isolate}
-#developer-corner:before{content:"";position:absolute;inset:12% 8%;z-index:-1;border:1px solid #56d9f522;border-radius:38px;background:radial-gradient(ellipse at 50% 30%,#1b789b24,transparent 68%)}
-#developer-corner .dev-kicker{color:#67dff4;font-size:12px;letter-spacing:3px;font-weight:800}
-#developer-corner h2{margin:8px 0;color:#f4d58e;font-size:clamp(25px,4vw,36px)}
-#developer-corner .dev-sub{margin:0 auto 28px;color:#a9c2d8;max-width:560px}
-.dev-stage{position:relative;min-height:390px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(12px,5vw,65px);max-width:760px;margin:auto;padding:25px 20px 0}
-.dev-lamp{position:relative;width:190px;height:310px;flex:0 0 190px;filter:drop-shadow(0 18px 24px #0008)}
-.dev-lamp .lamp-base{position:absolute;bottom:5px;left:31px;width:128px;height:22px;border-radius:50%;background:linear-gradient(#627b8c,#172b3d 70%);box-shadow:0 8px 15px #0008}
-.dev-lamp .lamp-stem{position:absolute;bottom:20px;left:92px;width:9px;height:155px;border-radius:9px;background:linear-gradient(90deg,#536d7d,#d6e3e8,#3b5365);transform:rotate(-4deg);transform-origin:bottom}
-.dev-lamp .lamp-joint{position:absolute;left:74px;bottom:167px;width:43px;height:12px;border-radius:10px;background:linear-gradient(#dce8e9,#617b89)}
-.dev-lamp .lamp-shade{position:absolute;left:22px;bottom:170px;width:148px;height:92px;background:linear-gradient(145deg,#f4d58e,#a87530 65%,#69451f);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);border-radius:16px 16px 24px 24px;box-shadow:inset 0 4px 9px #fff8}
-.dev-lamp .lamp-shade:after{content:"";position:absolute;inset:auto 10% 0;height:8px;background:#ffe9a8;border-radius:50%;filter:blur(5px)}
-.dev-lamp .lamp-glow{position:absolute;left:-42px;bottom:82px;width:270px;height:235px;background:radial-gradient(ellipse,#ffe7a45c 0, #f8cf6a20 38%,transparent 72%);opacity:0;transition:opacity .7s;pointer-events:none}
-.dev-lamp.lit .lamp-glow{opacity:1}
-.dev-cord{position:absolute;left:105px;bottom:164px;width:2px;height:82px;background:linear-gradient(#f8dda2,#b68b4a);transform-origin:top;touch-action:none;cursor:grab;z-index:4}
-.dev-cord:after{content:"";position:absolute;bottom:-9px;left:-6px;width:14px;height:18px;border-radius:8px 8px 10px 10px;background:linear-gradient(90deg,#9a6b2e,#ffe3a0,#a16e2b);box-shadow:0 2px 8px #0007}
+/* Developer corner — studio lamp + elastic pull cord */
+#developer-corner{position:relative;max-width:1180px;margin:78px auto 0;padding:62px 20px 76px;text-align:center;overflow:hidden;isolation:isolate}
+#developer-corner:before{content:"";position:absolute;inset:8% 5%;z-index:-1;border:1px solid #5adbf52b;border-radius:42px;background:radial-gradient(ellipse at 48% 48%,#1c719a25,transparent 68%);box-shadow:inset 0 0 60px #2bb9e90a}
+#developer-corner .dev-kicker{color:#6be5f7;font-size:11px;letter-spacing:4px;font-weight:900}
+#developer-corner h2{margin:9px 0;color:#f2d28a;font-size:clamp(27px,4vw,39px);text-shadow:0 4px 25px #f0c97922}
+#developer-corner .dev-sub{margin:0 auto 24px;color:#a9bfd3;max-width:560px}
+.dev-stage{position:relative;min-height:430px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(20px,7vw,90px);max-width:800px;margin:auto;padding:25px 15px 0}
+.dev-lamp{position:relative;width:260px;height:360px;flex:0 0 260px;filter:drop-shadow(0 22px 25px #0008);transform:translateZ(0)}
+.dev-lamp .lamp-foot{position:absolute;z-index:2;bottom:6px;left:40px;width:180px;height:25px;border-radius:50%;background:linear-gradient(180deg,#b8c8d2 0%,#637b8e 24%,#1c3042 70%,#0a1420);box-shadow:inset 0 3px 4px #fff8,0 8px 12px #0009}
+.dev-lamp .lamp-foot:after{content:"";position:absolute;inset:4px 25px 8px;border-radius:50%;background:linear-gradient(90deg,#24394b,#d3dfe4,#526c7f)}
+.dev-lamp .lamp-arm{position:absolute;bottom:24px;left:125px;width:13px;height:198px;border-radius:12px;background:linear-gradient(90deg,#243b50,#d7e4e9 24%,#70899a 48%,#eff6f7 62%,#344d62);transform:rotate(-11deg);transform-origin:bottom;box-shadow:2px 0 5px #0005}
+.dev-lamp .lamp-arm:before{content:"";position:absolute;top:20px;left:-5px;width:23px;height:13px;border-radius:9px;background:linear-gradient(#e6edf0,#536e82);box-shadow:0 2px 4px #0008}
+.dev-lamp .lamp-hinge{position:absolute;z-index:3;left:91px;bottom:211px;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7fbfc 0 8%,#8da6b5 18%,#304b61 48%,#111f2e 70%);border:3px solid #829baa;box-shadow:0 2px 9px #0009}
+.dev-lamp .lamp-neck{position:absolute;left:108px;bottom:237px;width:12px;height:65px;border-radius:10px;background:linear-gradient(90deg,#243b50,#d9e5e9,#5c788b);transform:rotate(34deg);transform-origin:bottom}
+.dev-lamp .lamp-shade{position:absolute;z-index:4;left:34px;bottom:278px;width:175px;height:92px;border-radius:78px 78px 23px 23px/58px 58px 18px 18px;background:linear-gradient(145deg,#f6fbff 0%,#9fb6c4 17%,#415c70 48%,#182c40 80%,#091725);clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);box-shadow:inset 0 4px 8px #fff9, inset 0 -8px 14px #0009,0 8px 18px #0008}
+.dev-lamp .lamp-rim{position:absolute;z-index:5;left:34px;bottom:278px;width:175px;height:92px;pointer-events:none;clip-path:polygon(28% 0,72% 0,100% 100%,0 100%);background:linear-gradient(180deg,transparent 85%,#e6f5ff 88%,#627f91 95%,#152b3e 100%)}
+.dev-lamp .lamp-inner{position:absolute;z-index:6;left:78px;bottom:280px;width:88px;height:26px;border-radius:50%;background:radial-gradient(ellipse,#fff9c9 0,#ffd76a 38%,#e2a63a 68%,transparent 72%);filter:blur(1px);opacity:.18;transition:opacity .5s,filter .5s}
+.dev-lamp .lamp-beam{position:absolute;z-index:1;left:-50px;bottom:22px;width:360px;height:320px;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(180deg,#ffe9a65c,#f5d47a18 55%,transparent);filter:blur(17px);opacity:0;transform:perspective(300px) rotateX(8deg);transition:opacity .6s;pointer-events:none}
+.dev-lamp .lamp-glow{position:absolute;z-index:0;left:-65px;bottom:-5px;width:390px;height:390px;border-radius:50%;background:radial-gradient(circle,#ffdfa044 0,#f6c85a1a 38%,transparent 70%);opacity:0;transition:opacity .7s;pointer-events:none}
+.dev-lamp.lit .lamp-glow,.dev-lamp.lit .lamp-beam{opacity:1}.dev-lamp.lit .lamp-inner{opacity:1;filter:blur(0);box-shadow:0 0 22px 8px #ffe28b}
+.dev-cord-anchor{position:absolute;z-index:8;left:119px;bottom:277px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#8ca3b2 45%,#233a4d 75%);box-shadow:0 2px 4px #0008}
+.dev-cord{position:absolute;z-index:9;left:124px;bottom:170px;width:3px;height:108px;transform-origin:top center;touch-action:none;cursor:grab;background:linear-gradient(90deg,#6d8493,#f5e3b7,#657c8b);border-radius:4px;box-shadow:0 0 5px #ffe6a633}
+.dev-cord:after{content:"";position:absolute;bottom:-13px;left:-7px;width:17px;height:24px;border-radius:7px 7px 10px 10px;background:linear-gradient(90deg,#6b4825,#f8dfa0 35%,#a87937 70%,#543a21);box-shadow:inset 0 2px 3px #fff8,0 4px 8px #0008}
+.dev-cord:before{content:"";position:absolute;bottom:-3px;left:-4px;width:11px;height:7px;border-radius:50%;background:#f5d995}
 .dev-cord:active{cursor:grabbing}
-.dev-hint{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);white-space:nowrap;color:#8eaac0;font-size:12px}
-.dev-portrait-wrap{position:relative;width:min(260px,42vw);height:330px;display:flex;align-items:flex-end;justify-content:center;opacity:.2;transform:translateY(22px) scale(.96);transition:opacity .8s,transform .8s;filter:drop-shadow(0 0 25px #f0c97930)}
-.dev-portrait-wrap:before{content:"";position:absolute;inset:15% 0 0;border-radius:48% 48% 22px 22px;background:radial-gradient(ellipse,#f0c97935,transparent 68%);filter:blur(16px)}
-.dev-portrait-wrap img{position:relative;z-index:1;max-width:100%;max-height:100%;object-fit:contain;object-position:bottom;opacity:0;transition:opacity .8s}
-.dev-portrait-wrap .dev-placeholder{position:relative;z-index:1;width:190px;height:240px;border:1px dashed #64d7ef66;border-radius:90px 90px 22px 22px;display:grid;place-items:center;color:#72dff2;font-size:58px;background:#11273a88}
+.dev-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;color:#8eaac0;font-size:12px}
+.dev-portrait-wrap{position:relative;width:min(300px,42vw);height:370px;display:flex;align-items:flex-end;justify-content:center;opacity:.05;transform:translateY(28px) scale(.94);transition:opacity .9s,transform .9s;filter:drop-shadow(0 0 28px #f0c97938)}
+.dev-portrait-wrap:before{content:"";position:absolute;inset:15% 0 0;border-radius:48% 48% 22px 22px;background:radial-gradient(ellipse,#f0c97945,transparent 70%);filter:blur(18px)}
+.dev-portrait-wrap img{position:relative;z-index:1;display:block;width:100%;height:100%;object-fit:contain;object-position:bottom;opacity:0;transition:opacity .9s}
+.dev-portrait-wrap .dev-placeholder{position:relative;z-index:1;width:200px;height:260px;border:1px dashed #64d7ef66;border-radius:100px 100px 24px 24px;display:grid;place-items:center;color:#72dff2;font-size:58px;background:#11273a88}
 #developer-corner.revealed .dev-portrait-wrap{opacity:1;transform:translateY(0) scale(1)}
 #developer-corner.revealed .dev-portrait-wrap img{opacity:1}
 #developer-corner.revealed .dev-portrait-wrap .dev-placeholder{display:none}
-.dev-credit{margin-top:25px;color:#c4d4e4;font-size:14px;letter-spacing:1px}
-.dev-credit strong{display:block;margin-top:5px;color:#f0cf83;font-size:19px;letter-spacing:.4px}
-#developer-corner .dev-reset{margin-top:14px;border:1px solid #59d9f566;border-radius:12px;padding:9px 16px;background:#0d2638;color:#aeefff;cursor:pointer}
-#developer-corner .dev-reset:hover{background:#143c53}
+.dev-credit{margin-top:25px;color:#c4d4e4;font-size:12px;letter-spacing:2px}
+.dev-credit strong{display:block;margin-top:4px;color:#f0cf83;font-size:21px;letter-spacing:.5px}
+#developer-corner .dev-reset{margin-top:13px;border:1px solid #59d9f566;border-radius:12px;padding:9px 17px;background:#0d2638;color:#aeefff;cursor:pointer}
 body.light #developer-corner:before{background:radial-gradient(ellipse at 50% 30%,#69c7df1c,transparent 68%);border-color:#6caec533}
 body.light #developer-corner h2{color:#87601a}body.light #developer-corner .dev-sub,body.light .dev-credit{color:#52677d}
-@media(max-width:560px){#developer-corner{padding:40px 12px}.dev-stage{min-height:330px;gap:0;padding-inline:0}.dev-lamp{transform:scale(.78);transform-origin:bottom center;margin-inline:-20px}.dev-portrait-wrap{height:270px;width:42vw;margin-inline:-8px}.dev-hint{bottom:0;font-size:11px}}
-@media(prefers-reduced-motion:reduce){.dev-portrait-wrap,.dev-lamp .lamp-glow{transition:none}}
+@media(max-width:600px){#developer-corner{padding:42px 8px}.dev-stage{min-height:340px;gap:0;padding-inline:0}.dev-lamp{transform:scale(.72);transform-origin:bottom center;margin-inline:-34px}.dev-portrait-wrap{height:275px;width:43vw;margin-inline:-8px}.dev-hint{bottom:-2px;font-size:10px}}
+@media(prefers-reduced-motion:reduce){.dev-portrait-wrap,.dev-lamp .lamp-glow,.dev-lamp .lamp-beam{transition:none}}
 </style>
 </head>
 <body>
@@ -385,18 +391,19 @@ body.light #developer-corner h2{color:#87601a}body.light #developer-corner .dev-
 
 <section class="container" id="seo-content"><div class="guide"><h2>مكتبة الطالب الدحيح للكتب والمذكرات التعليمية</h2><p>مكتبة الطالب الدحيح هي مكتبة تعليمية مجانية للطلاب، تجمع الكتب والمذكرات والمراجع والملفات الدراسية في مكان واحد، وتساعد على البحث والوصول إلى المصادر التعليمية بسهولة.</p><h3>المواد والمجالات المتاحة</h3><p>يمكنك تصفح مواد مثل الرياضيات، اللغة العربية، التاريخ، اللغة الإنجليزية، الفيزياء، البرمجة، الفرنسية، الكيمياء، الفلسفة وغيرها من المواد التعليمية.</p><p><a href="/about" style="color:#8eabff;font-weight:bold">تعرف على مكتبة الطالب الدحيح وأهدافها</a> أو <a href="#library" style="color:#8eabff;font-weight:bold">تصفح الكتب والمذكرات</a>.</p></div></section>
 
+
 <section id="developer-corner" aria-label="ركن المطور">
- <span class="dev-kicker">BEHIND THE LIBRARY</span>
+ <span class="dev-kicker">THE MIND BEHIND THE LIBRARY</span>
  <h2>ركن المطوّر</h2>
- <p class="dev-sub">كل فكرة تبدأ بشرارة… اسحب حبل المصباح لتكتشف من يقف خلف مكتبة الطالب.</p>
+ <p class="dev-sub">اسحب مقبض المصباح لأسفل… ثم اتركه وشاهد ارتداد النابض وإضاءة الركن.</p>
  <div class="dev-stage">
-  <div class="dev-lamp" id="devLamp" aria-label="مصباح مكتبي">
-   <div class="lamp-glow"></div><div class="lamp-shade"></div><div class="lamp-joint"></div><div class="lamp-stem"></div><div class="lamp-base"></div>
-   <div class="dev-cord" id="devCord" role="button" tabindex="0" aria-label="اسحب حبل المصباح لإضاءته"></div>
-   <span class="dev-hint">اسحب الحبل لأسفل</span>
+  <div class="dev-lamp" id="devLamp" aria-label="مصباح مكتبي معدني">
+   <div class="lamp-glow"></div><div class="lamp-beam"></div><div class="lamp-foot"></div><div class="lamp-arm"></div><div class="lamp-hinge"></div><div class="lamp-neck"></div><div class="lamp-shade"></div><div class="lamp-rim"></div><div class="lamp-inner"></div>
+   <div class="dev-cord-anchor"></div><div class="dev-cord" id="devCord" role="button" tabindex="0" aria-label="اسحب مقبض المصباح لأسفل"></div>
+   <span class="dev-hint">اسحب المقبض واتركه</span>
   </div>
   <div class="dev-portrait-wrap">
-   <img src="./assets/moaaz-developer.webp" alt="صورة مطوّر مكتبة الطالب" onerror="this.style.display='none'">
+   <img src="./assets/moaaz-developer.webp" alt="صورة مطوّر مكتبة الطالب" onerror="this.style.display='none';this.nextElementSibling.style.display='grid'">
    <div class="dev-placeholder" aria-hidden="true">✦</div>
   </div>
  </div>
@@ -457,17 +464,21 @@ body.light #bookDetailClose{background:#edf3f8!important;color:#244b6b!important
 
 
 
+
 <script id="developer-lamp-interaction">
-(()=>{const section=document.getElementById('developer-corner'),lamp=document.getElementById('devLamp'),cord=document.getElementById('devCord'),reset=document.getElementById('devReset');if(!section||!lamp||!cord)return;let start=0,drag=false;
-function on(){lamp.classList.add('lit');section.classList.add('revealed');}
-function off(){lamp.classList.remove('lit');section.classList.remove('revealed');}
-cord.addEventListener('pointerdown',e=>{drag=true;start=e.clientY;cord.setPointerCapture?.(e.pointerId);e.preventDefault()});
-cord.addEventListener('pointermove',e=>{if(drag&&e.clientY-start>32){on();drag=false}});
-cord.addEventListener('pointerup',()=>{if(drag){on();drag=false}});
-cord.addEventListener('pointercancel',()=>drag=false);
-cord.addEventListener('click',on);
-cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();on()}});
-reset?.addEventListener('click',off);
+(()=>{const section=document.getElementById('developer-corner'),lamp=document.getElementById('devLamp'),cord=document.getElementById('devCord'),reset=document.getElementById('devReset');if(!section||!lamp||!cord)return;
+let dragging=false,startY=0,pull=0,velocity=0,lastY=0,lastTime=0,raf=0,lit=false;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function setPull(v){pull=clamp(v,0,145);cord.style.height=(108+pull*.58)+'px';cord.style.transform='translateY('+pull+'px) rotate('+clamp(pull*.13,-2,18)+'deg)';}
+function reveal(){lit=true;lamp.classList.add('lit');section.classList.add('revealed')}
+function extinguish(){lit=false;lamp.classList.remove('lit');section.classList.remove('revealed')}
+function animate(){cancelAnimationFrame(raf);let x=pull,v=velocity;const tick=()=>{const a=-.105*x-.19*v;v+=a;x+=v;if(Math.abs(x)<.35&&Math.abs(v)<.35){setPull(0);return}setPull(x);raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}
+cord.addEventListener('pointerdown',e=>{dragging=true;startY=e.clientY;lastY=e.clientY;lastTime=performance.now();velocity=0;cancelAnimationFrame(raf);cord.setPointerCapture(e.pointerId);e.preventDefault()});
+cord.addEventListener('pointermove',e=>{if(!dragging)return;const now=performance.now(),dt=Math.max(8,now-lastTime);const y=e.clientY;const next=clamp(y-startY,0,145);velocity=(y-lastY)/dt*16;lastY=y;lastTime=now;setPull(next);if(next>34)reveal()});
+function release(){if(!dragging)return;dragging=false;const strength=Math.max(0,pull);velocity=-Math.min(22,Math.max(4,strength*.16+Math.abs(velocity)*.75));if(strength>25)reveal();animate()}
+cord.addEventListener('pointerup',release);cord.addEventListener('pointercancel',release);
+cord.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();setPull(85);reveal();velocity=-15;animate()}});
+reset?.addEventListener('click',()=>{extinguish();velocity=0;animate()});
 })();
 </script>
 </body></html>
