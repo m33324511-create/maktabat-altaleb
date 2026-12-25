@@ -61,11 +61,9 @@ async function loadPublicExams(){
  const host=document.getElementById('publicExamList');
  if(!host)return;
  host.innerHTML='<div class="exam-empty">جاري تحميل السجل...</div>';
- const controller=new AbortController();
- const timer=setTimeout(()=>controller.abort(),15000);
  try{
   const response=await fetch(EXAMS_API+'?action=list&_='+Date.now(),{
-   method:'GET',cache:'no-store',signal:controller.signal,
+   method:'GET',cache:'no-store',
    headers:{'apikey':EXAMS_PUBLIC_KEY,'Accept':'application/json'}
   });
   const raw=await response.text();
@@ -84,10 +82,8 @@ async function loadPublicExams(){
     (attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+examEsc(a.student_name||'طالب')+'<small class="exam-small" style="display:block">'+(a.status==='pending_review'?'بانتظار تصحيح المقالي':a.status==='started'?'لم يسلّم بعد':a.status==='graded'?'تم التصحيح':'تم التسليم')+'</small></span><b>'+(a.score===null||a.score===undefined?'—':Number(a.score).toLocaleString('ar-EG')+' / '+Number(a.max_score||0).toLocaleString('ar-EG'))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>')+'</article>';
   }).join('');
  }catch(e){
-  const message=e&&e.name==='AbortError'?'انتهت مهلة تحميل السجل. اضغط «تحديث السجل» للمحاولة مرة أخرى.':(e.message||'خطأ غير معروف');
+  const message=e&&e.message?e.message:'حدث خطأ أثناء تحميل السجل';
   host.innerHTML='<div class="exam-empty">تعذر تحميل سجل الامتحانات: '+examEsc(message)+'</div>';
- }finally{
-  clearTimeout(timer);
  }
 }
 async function startPublicExam(){const name=document.getElementById('studentExamName').value.trim(),code=document.getElementById('studentExamCode').value.trim();if(name.length<2||code.length<4){alert('اكتب اسمك ورمز الامتحان بشكل صحيح.');return}try{const data=await examApi('get',{access_code:code});const begin=await examApi('begin',{access_code:code,student_name:name});activePublicExam=data;activePublicAttempt=begin.attempt_id;activePublicCode=code;activePublicStudent=name;renderStudentExam()}catch(e){alert(e.message)}}
