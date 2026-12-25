@@ -62,14 +62,9 @@ async function loadPublicExams(){
  if(!host)return;
  host.innerHTML='<div class="exam-empty">جاري تحميل السجل...</div>';
  try{
-  const response=await fetch(EXAMS_API+'?action=list&_='+Date.now(),{
-   method:'GET',cache:'no-store',
-   headers:{'apikey':EXAMS_PUBLIC_KEY,'Accept':'application/json'}
-  });
-  const raw=await response.text();
-  if(!response.ok)throw new Error('الخادم رد برمز '+response.status);
-  let data;
-  try{data=raw?JSON.parse(raw):[];}catch(parseError){throw new Error('استجابة السجل ليست بصيغة JSON صحيحة');}
+  // Use the same POST transport as the other exam actions. This avoids the
+  // separate GET/preflight path that was leaving the public list in loading state.
+  let data=await examApi('list');
   if(data&& !Array.isArray(data) && Array.isArray(data.data))data=data.data;
   if(!Array.isArray(data))throw new Error('صيغة بيانات السجل غير متوقعة');
   if(!data.length){
