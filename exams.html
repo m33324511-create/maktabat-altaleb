@@ -81,8 +81,8 @@ async function loadPublicExams(){
   }
   host.innerHTML=data.map(e=>{
    const attempts=Array.isArray(e.attempts)?e.attempts:[];
-   return '<article class="exam-card"><h3>'+examEsc(e.title||'امتحان بدون عنوان')+'</h3><p>👤 المنشئ: '+examEsc(e.creator_name||'—')+'</p><p>🕒 '+(e.created_at?new Date(e.created_at).toLocaleString('ar-EG'):'—')+' · المدة '+(Number(e.duration_minutes)||0)+' دقيقة</p><p>عدد المشاركات: '+(exam.participant_count??attempts.length)+'</p>'+
-    (attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+examEsc(a.student_name||'طالب')+'<small class="exam-small" style="display:block">'+(a.status==='pending_review'?'بانتظار تصحيح المقالي':a.status==='started'?'لم يسلّم بعد':a.status==='graded'?'تم التصحيح':'تم التسليم')+'</small></span><b>'+(a.score===null||a.score===undefined?'—':Number(a.score).toLocaleString('ar-EG')+' / '+Number(a.max_score||0).toLocaleString('ar-EG'))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>')+'</article>';
+   return '<article class="exam-card"><h3>'+examEsc(e.title||'امتحان بدون عنوان')+'</h3><p>👤 المنشئ: '+examEsc(e.creator_name||'—')+'</p><p>🕒 '+(e.created_at?new Date(e.created_at).toLocaleString('ar-EG'):'—')+' · المدة '+(Number(e.duration_minutes)||0)+' دقيقة</p><p>عدد المشاركات: '+(e.participant_count??attempts.length)+'</p>'+
+    (e.status==='closed'?'<p>🏆 المراكز الثلاثة الأولى</p>'+(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>المركز '+examEsc(a.rank)+' — '+examEsc(a.student_name)+'</span></div>').join(''):'<p>لا توجد نتائج نهائية.</p>'):(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+examEsc(a.student_name)+'<small class="exam-small" style="display:block">'+(a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'بانتظار التصحيح':'تم التسليم')+'</small></span><b>'+(a.score==null?'—':examEsc(a.score)+' / '+examEsc(a.max_score))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
   }).join('');
  }catch(e){
   const message=e&&e.message?e.message:'حدث خطأ أثناء تحميل السجل';
@@ -150,7 +150,7 @@ async function reviewExamMistakes(){const code=document.getElementById('examRevi
      '<p>👤 المنشئ: '+esc(exam.creator_name||'—')+'</p>'+
      '<p>🕒 '+esc(date)+' · المدة '+(Number(exam.duration_minutes)||0)+' دقيقة</p>'+
      '<p>عدد المشاركات: '+(exam.participant_count??attempts.length)+'</p>'+
-     (exam.status==='closed'?(attempts.length?'<div class="exam-result-row"><span>أول طالب حصل على الدرجة النهائية: '+esc(attempts[0].student_name)+'</span><b>'+Number(attempts[0].score)+' / '+Number(attempts[0].max_score)+'</b></div>':'<p class="exam-small">لا يوجد طالب حصل على الدرجة النهائية.</p>'):'<p class="exam-small">الامتحان مفتوح.</p>')+'</article>';
+     (exam.status==='closed'?'<p>🏆 المراكز الثلاثة الأولى</p>'+(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span></div>').join(''):'<p>لا توجد نتائج نهائية.</p>'):(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+esc(a.student_name)+'<small class="exam-small" style="display:block">'+(a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'بانتظار التصحيح':'تم التسليم')+'</small></span><b>'+(a.score==null?'—':esc(a.score)+' / '+esc(a.max_score))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
    }).join('');
   }catch(error){
    host.innerHTML='<div class="exam-empty">تعذر تحميل سجل الامتحانات: '+esc(error&&error.message?error.message:'حدث خطأ أثناء تحميل السجل')+'</div>';
