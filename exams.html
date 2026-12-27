@@ -31,14 +31,14 @@ body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{backgrou
  <div class="exam-heading"><h2>📝 الامتحانات الإلكترونية</h2><div class="exam-actions"><button class="exam-btn" onclick="showExamCreator()">＋ إنشاء امتحان</button><button class="exam-btn secondary" onclick="loadPublicExams()">↻ تحديث السجل</button></div></div>
  <div class="exam-panel" id="examCreator" hidden>
   <h3>إنشاء امتحان جديد</h3>
-  <div class="exam-grid"><div><label>اسم الامتحان</label><input id="newExamTitle" maxlength="160" placeholder="مثال: اختبار الوحدة الأولى"></div><div><label>اسم المنشئ</label><input id="newExamCreator" maxlength="100" placeholder="اسم المعلم أو المنشئ"></div><div><label>رمز دخول الطلاب (4 أحرف على الأقل)</label><input id="newExamCode" maxlength="80" placeholder="رمز الامتحان"></div><div><label>مدة الامتحان بالدقائق</label><input id="newExamDuration" type="number" min="1" max="300" value="30"></div></div>
+  <div class="exam-grid"><div><label>اسم الامتحان</label><input id="newExamTitle" maxlength="160" placeholder="مثال: اختبار الوحدة الأولى"></div><div><label>اسم المنشئ</label><input id="newExamCreator" maxlength="100" placeholder="اسم المعلم أو المنشئ"></div><div><label>رمز دخول الطلاب (4 أحرف على الأقل)</label><input id="newExamCode" maxlength="80" placeholder="رمز الامتحان"></div><div><label>مدة الامتحان بالدقائق</label><input id="newExamDuration" type="number" min="1" max="2880" value="2880"></div></div>
   <label><input id="newExamRetake" type="checkbox" style="width:auto"> السماح بأكثر من محاولة بنفس الاسم</label>
   <h3 style="margin-top:22px">أسئلة الامتحان</h3><div id="examQuestionBuilder"></div>
   <div class="exam-actions"><button class="exam-btn secondary" onclick="addExamQuestion()">＋ إضافة سؤال</button><button class="exam-btn" id="publishExamBtn" onclick="publishExam()">نشر الامتحان</button></div>
   <div id="examCreateStatus" class="exam-note" hidden></div>
  </div>
  <div class="exam-panel"><h3>🔎 دخول الطالب</h3><div class="exam-grid"><div><label>اسم الطالب</label><input id="studentExamName" maxlength="100" placeholder="اكتب اسمك"></div><div><label>رمز الامتحان</label><input id="studentExamCode" maxlength="80" placeholder="أدخل الرمز الذي وصلك"></div></div><button class="exam-btn" style="margin-top:12px" onclick="startPublicExam()">دخول الامتحان</button></div>
- <div class="exam-panel"><h3>📊 سجل الامتحانات والنتائج — آخر 24 ساعة</h3><p class="exam-small">السجل عام ويعرض اسم الامتحان والمنشئ ونتائج الطلاب. الامتحانات المعروضة هي التي أُنشئت خلال آخر 24 ساعة.</p><div class="exam-panel"><h3>مراجعة أخطاء الطالب</h3><input id="examReviewCode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="أدخل الكود المكوّن من 4 أرقام"><button type="button" class="exam-btn" onclick="reviewExamMistakes()">عرض أخطائي</button><div id="examReviewResult" aria-live="polite"></div></div><div id="publicExamList" class="exam-card-list"><div class="exam-empty">جاري تحميل السجل...</div></div></div>
+ <div class="exam-panel"><h3>📊 سجل الامتحانات والنتائج — آخر 48 ساعة</h3><p class="exam-small">السجل عام ويعرض اسم الامتحان والمنشئ ونتائج الطلاب. الامتحانات المعروضة هي التي أُنشئت خلال آخر 48 ساعة.</p><div class="exam-panel"><h3>مراجعة أخطاء الطالب</h3><input id="examReviewCode" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="أدخل الكود المكوّن من 4 أرقام"><button type="button" class="exam-btn" onclick="reviewExamMistakes()">عرض أخطائي</button><div id="examReviewResult" aria-live="polite"></div></div><div id="publicExamList" class="exam-card-list"><div class="exam-empty">جاري تحميل السجل...</div></div></div>
  <div class="exam-panel"><h3>🧩 أدوات منشئ الامتحان</h3><p class="exam-small">أدخل مفتاح التحكم الذي ظهر لك عند إنشاء الامتحان لتصحيح الأسئلة المقالية أو إغلاق الامتحان.</p><div class="exam-grid"><input id="manageExamId" placeholder="معرّف الامتحان (يُملأ تلقائيًا)"><input id="manageExamSecret" placeholder="أدخل مفتاح التحكم فقط"></div><button class="exam-btn" style="margin-top:10px" onclick="showManageExam()">فتح أدوات المنشئ</button><div id="manageExamArea"></div></div>
 </section>
 <div class="exam-modal" id="publicExamModal"><div class="exam-modal-box"><button class="exam-close" onclick="closePublicExam()">إغلاق ✕</button><div id="publicExamModalContent"></div></div></div>
@@ -76,7 +76,7 @@ async function loadPublicExams(){
   if(data&& !Array.isArray(data) && Array.isArray(data.data))data=data.data;
   if(!Array.isArray(data))throw new Error('صيغة بيانات السجل غير متوقعة');
   if(!data.length){
-   host.innerHTML='<div class="exam-empty">لا توجد امتحانات منشأة خلال آخر 24 ساعة.</div>';
+   host.innerHTML='<div class="exam-empty">لا توجد امتحانات منشأة خلال آخر 48 ساعة.</div>';
    return;
   }
   host.innerHTML=data.map(e=>{
@@ -143,7 +143,7 @@ async function reviewExamMistakes(){const code=document.getElementById('examRevi
    try{data=raw?JSON.parse(raw):[];}catch(_){throw new Error('استجابة السجل ليست بصيغة JSON صحيحة');}
    if(data&&!Array.isArray(data)&&Array.isArray(data.data))data=data.data;
    if(!Array.isArray(data))throw new Error('صيغة بيانات السجل غير متوقعة');
-   if(!data.length){host.innerHTML='<div class="exam-empty">لا توجد امتحانات منشأة خلال آخر 24 ساعة.</div>';firstLoad=false;return;}
+   if(!data.length){host.innerHTML='<div class="exam-empty">لا توجد امتحانات منشأة خلال آخر 48 ساعة.</div>';firstLoad=false;return;}
    host.innerHTML=data.map(exam=>{
     const attempts=Array.isArray(exam.attempts)?exam.attempts:[];
     const date=exam.created_at?new Date(exam.created_at).toLocaleString('ar-EG'):'—';
