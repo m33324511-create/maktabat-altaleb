@@ -49,6 +49,7 @@ body.light .exam-panel,body.light .exam-card,body.light .exam-modal-box{backgrou
 const EXAMS_API='https://cliakkaotglliowwxtsz.supabase.co/functions/v1/public-exams';
 const EXAMS_PUBLIC_KEY='sb_publishable_B4nJqjyAGS6hctdZLB8zIQ_tJ5xG2Qk';
 let activePublicExam=null,activePublicAttempt=null,activePublicCode='',activePublicStudent='';
+function formatAttemptDuration(startedAt,submittedAt){if(!startedAt)return '—';const start=new Date(startedAt).getTime();const end=submittedAt?new Date(submittedAt).getTime():Date.now();if(!Number.isFinite(start)||!Number.isFinite(end)||end<start)return '—';let seconds=Math.floor((end-start)/1000);const h=Math.floor(seconds/3600);seconds%=3600;const m=Math.floor(seconds/60);const s=seconds%60;return (h?h+' ساعة ':'')+(m?m+' دقيقة ':'')+s+' ثانية';}
 function examEsc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function examApi(action,data={}){const r=await fetch(EXAMS_API,{method:'POST',headers:{'Content-Type':'application/json','apikey':EXAMS_PUBLIC_KEY},body:JSON.stringify({action,...data})});const d=await r.json().catch(()=>({error:'تعذر قراءة الاستجابة'}));if(!r.ok)throw Error(d.error||'حدث خطأ');return d}
 async function loadPublicExams(){
@@ -119,9 +120,9 @@ async function reviewExamMistakes(){const code=document.getElementById('examRevi
     const closed=exam.status==='closed';
     const liveRows=attempts.map(a=>{
       const state=a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'سلّم — بانتظار تصحيح المقالي':a.status==='graded'?'تم التسليم والتصحيح':'تم التسليم';
-      return '<div class="exam-result-row"><span>'+esc(a.student_name)+'<small class="exam-small" style="display:block">'+state+'</small></span><b>'+(a.score==null?'—':esc(a.score)+' / '+esc(a.max_score))+'</b></div>';
+      return '<div class="exam-result-row"><span>'+esc(a.student_name)+'<small class="exam-small" style="display:block">'+state+'</small></span><span style="text-align:left;white-space:nowrap"><b>'+(a.score==null?'—':esc(a.score)+' / '+esc(a.max_score))+'</b><small class="exam-small" style="display:block">⏱ '+formatAttemptDuration(a.started_at,a.submitted_at)+'</small></span></div>';
     }).join('');
-    const podium=attempts.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span><b>'+esc(a.score??'—')+' / '+esc(a.max_score??'—')+'</b></div>').join('');
+    const podium=attempts.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span><span style="text-align:left;white-space:nowrap"><b>'+esc(a.score??'—')+' / '+esc(a.max_score??'—')+'</b><small class="exam-small" style="display:block">⏱ '+formatAttemptDuration(a.started_at,a.submitted_at)+'</small></span></div>').join('');
     return '<article class="exam-card"><h3>'+esc(exam.title||'امتحان بدون عنوان')+'</h3>'+
      '<p>👤 المنشئ: '+esc(exam.creator_name||'—')+'</p>'+
      '<p>🕒 '+esc(date)+' · المدة '+(Number(exam.duration_minutes)||0)+' دقيقة</p>'+
