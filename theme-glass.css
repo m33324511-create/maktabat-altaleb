@@ -1,0 +1,66 @@
+/* Unified dark-glass visual system — presentation only; no application logic */
+:root{
+ --glass-bg:#071321;--glass-panel:rgba(15,32,51,.78);--glass-panel-strong:rgba(18,40,62,.92);
+ --glass-line:rgba(105,211,244,.22);--glass-cyan:#59d9f5;--glass-cyan-strong:#2eb9e5;
+ --glass-text:#edf7ff;--glass-muted:#a8bfd2;--glass-shadow:0 18px 48px rgba(0,0,0,.25);
+ --glass-radius:20px;
+}
+html{scroll-behavior:smooth}
+body{background-color:var(--glass-bg);color:var(--glass-text)}
+:where(.site-header,header){background:rgba(5,16,29,.88)!important;border-color:var(--glass-line)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+:where(.hero,.page-intro){background:radial-gradient(ellipse at 50% 0%,rgba(40,133,174,.24),transparent 58%),linear-gradient(145deg,#0d2034,#071321 76%)!important;border-color:var(--glass-line)!important}
+:where(.hero h1,.page-intro h1){text-shadow:0 0 28px rgba(70,205,242,.18)}
+:where(.card,.guide,.empty,.exam-card,.exam-item,.question-card,.question-box,.panel,.stat-card,.result-card,.leaderboard-card,section){
+ background:linear-gradient(145deg,rgba(20,43,65,.88),rgba(9,25,42,.92));
+ border:1px solid var(--glass-line);
+ border-radius:var(--glass-radius);
+ box-shadow:var(--glass-shadow);
+}
+:where(.card,.exam-card,.exam-item,.question-card,.question-box,.panel,.stat-card,.result-card,.leaderboard-card){
+ backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+}
+:where(.card,.exam-card,.exam-item,.question-card,.question-box,.stat-card,.result-card,.leaderboard-card){
+ transition:border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+:where(.card,.exam-card,.exam-item,.question-card,.question-box,.stat-card,.result-card,.leaderboard-card):hover{
+ border-color:rgba(89,217,245,.48);box-shadow:0 18px 42px rgba(0,0,0,.3),0 0 22px rgba(46,185,229,.08);
+}
+:where(button,.primary,.nav-cta,.upload-btn,.download,.filter,.exam-btn,.submit-btn){
+ transition:background .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease;
+}
+:where(button.primary,.primary,.nav-cta,.upload-btn,.exam-btn,.submit-btn,.search button){
+ background:linear-gradient(135deg,#65e0f4,#2798d2)!important;color:#061927!important;
+ border:1px solid rgba(153,239,255,.35)!important;box-shadow:0 8px 24px rgba(28,169,213,.17);
+}
+:where(button.primary,.primary,.nav-cta,.upload-btn,.exam-btn,.submit-btn,.search button):hover{filter:brightness(1.07);transform:translateY(-1px)}
+:where(.download){background:linear-gradient(135deg,#65e0f4,#2798d2)!important;color:#061927!important}
+:where(.tag,.badge,.status,.exam-status){border-color:rgba(89,217,245,.2)}
+:where(input,select,textarea){
+ background:rgba(5,18,32,.78);color:var(--glass-text);border:1px solid rgba(128,180,207,.28);border-radius:12px;
+}
+:where(input,select,textarea):focus{outline:none;border-color:var(--glass-cyan);box-shadow:0 0 0 3px rgba(89,217,245,.12)}
+:where(a){text-underline-offset:4px}
+:where(button,a,input,select,textarea):focus-visible{outline:2px solid var(--glass-cyan);outline-offset:3px}
+:where(table th){color:#8fe7f7}
+:where(table td,table th){border-color:rgba(125,177,207,.16)}
+:where(.cover){border:1px solid rgba(89,217,245,.14);box-shadow:inset 0 0 22px rgba(44,180,222,.07)}
+/* Library's previous gold accent is replaced by the selected cyan identity. */
+body .logo,body .title h2,body .guide h2,body footer b{color:#9ceafa}
+body .hero h1:after{background:linear-gradient(90deg,transparent,var(--glass-cyan),transparent)}
+body .filter.active{background:linear-gradient(135deg,#65e0f4,#2798d2)!important;color:#061927!important}
+body .grid .card{border-color:rgba(89,217,245,.3);background:linear-gradient(145deg,rgba(21,47,70,.94),rgba(8,23,39,.96))}
+body .grid .card:before{background:linear-gradient(135deg,rgba(89,217,245,.55),transparent 40%,rgba(46,185,229,.25))}
+body .grid .card:after{background:linear-gradient(90deg,transparent,#9ceafa,transparent);box-shadow:0 0 9px #36c7ec}
+body .grid .card .tag{background:rgba(89,217,245,.1);color:#a5edfa;border-color:rgba(89,217,245,.22)}
+body .grid .card .download{background:linear-gradient(135deg,#65e0f4,#2798d2)!important;color:#061927!important}
+body.light{--glass-text:#172c43;--glass-muted:#536a80;--glass-line:rgba(37,135,177,.2);background:#edf4fa;color:#172c43}
+body.light :where(.card,.guide,.empty,.exam-card,.exam-item,.question-card,.question-box,.panel,.stat-card,.result-card,.leaderboard-card,section){background:linear-gradient(145deg,rgba(255,255,255,.96),rgba(235,244,251,.94));border-color:rgba(37,135,177,.2);box-shadow:0 14px 35px rgba(24,61,91,.08)}
+body.light :where(input,select,textarea){background:#fff;color:#172c43;border-color:#cbdce8}
+body.light .logo,body.light .title h2,body.light .guide h2,body.light footer b{color:#176b91}
+body.light :where(button.primary,.primary,.nav-cta,.upload-btn,.exam-btn,.submit-btn,.search button){color:#061927!important}
+@media(max-width:700px){
+ :root{--glass-radius:16px}
+ :where(.card,.exam-card,.exam-item,.question-card,.question-box,.panel,.stat-card,.result-card,.leaderboard-card,section){border-radius:16px}
+ :where(button,.primary,.nav-cta,.upload-btn,.exam-btn,.submit-btn){min-height:42px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
