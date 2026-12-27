@@ -1,0 +1,161 @@
+/* Unified responsive system for phones, tablets, laptops, desktops and interactive displays. */
+:root{--device-gutter:clamp(12px,2.2vw,36px);--device-radius:clamp(14px,1.2vw,22px)}
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;scroll-padding-top:90px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{width:100%;max-width:100%;min-width:320px;overflow-x:hidden}
+img,video,iframe,canvas,svg{max-width:100%}
+button,a,input,select,textarea{touch-action:manipulation}
+input,select,textarea{min-width:0;max-width:100%}
+button,a{ -webkit-tap-highlight-color:transparent }
+:where(.container,.exam-area,.page-intro,main){min-width:0}
+:where(.grid,.exam-card-list,.exam-grid,.exam-meta-grid,.cards){grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+:where(.card,.exam-card,.exam-panel,.exam-question-card,.exam-modal-box,section,article){min-width:0}
+:where(h1,h2,h3,p,small,label,td,th,a,button){overflow-wrap:anywhere}
+:where(.scroll,.table-wrap){max-width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
+:where(button,.primary,.exam-btn,.nav-cta,.upload-btn,.download,.filter){min-height:44px}
+:where(input,select,textarea){min-height:44px;font-size:max(16px,1em)}
+/* Public library and shared navigation */
+.site-header{padding-inline:clamp(12px,3vw,48px)}
+.nav-shell{width:100%;max-width:1600px;min-width:0;gap:clamp(8px,1.5vw,24px)}
+.brand{min-width:0;flex:0 1 auto}
+.brand-copy{min-width:0}
+.nav-links{min-width:0;flex-wrap:wrap;justify-content:center}
+.nav-cta{white-space:normal;text-align:center}
+.hero,.page-intro{padding-inline:var(--device-gutter)}
+.container,.exam-area{width:min(100% - 2*var(--device-gutter),1600px);max-width:1600px;margin-inline:auto}
+.grid,.exam-card-list{width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.search{width:min(100%,820px)}
+.search input{width:100%;min-width:0}
+.filters{flex-wrap:wrap;overflow:visible}
+.filter{white-space:normal}
+.card .actions,.exam-actions,.exam-submit-row,.exam-question-controls{flex-wrap:wrap}
+.card .actions>*{min-width:0;flex:1 1 130px}
+/* Exam taking: keep question and navigation panels readable on all aspect ratios. */
+.exam-modal{padding:clamp(8px,2vw,28px);overscroll-behavior:contain}
+.exam-modal-box{width:min(100%,1200px);max-height:calc(100dvh - 2*clamp(8px,2vw,28px));overflow:auto;margin:auto}
+.exam-take-layout{grid-template-columns:minmax(0,1fr) minmax(190px,250px);gap:clamp(10px,1.5vw,20px)}
+.exam-question-main,.exam-question-sidebar{min-width:0}
+.exam-question-prompt{font-size:clamp(17px,1.5vw,25px)}
+.exam-answer-option{min-width:0;line-height:1.65}
+.exam-question-nav{grid-template-columns:repeat(auto-fit,minmax(38px,1fr))}
+.exam-question-media img{max-width:100%;max-height:60dvh}
+.exam-review-list{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.exam-panel input,.exam-panel select,.exam-panel textarea,.exam-modal input,.exam-modal textarea{min-width:0;max-width:100%}
+/* Admin dashboard */
+body:has(>aside):has(>main){min-height:100dvh}
+body>aside{min-width:0;overscroll-behavior:contain}
+body>main{min-width:0;width:auto;max-width:none}
+body>main>section{min-width:0;overflow:hidden}
+body>main .toolbar{display:flex;gap:10px;flex-wrap:wrap;min-width:0}
+body>main .toolbar>*{min-width:0;max-width:100%}
+body>main input,body>main select,body>main textarea{width:auto;max-width:100%}
+body>main form#examEditor label,body>main form label{min-width:0}
+body>main .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
+body>main .scroll{width:100%;max-width:100%;overflow:auto;overscroll-behavior-inline:contain}
+body>main table{min-width:680px}
+body>main .exam-meta-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+body>main .exam-question-fields{grid-template-columns:minmax(0,2fr) minmax(150px,1fr)}
+/* Small phones */
+@media(max-width:600px){
+ :root{--device-gutter:12px}
+ html{scroll-padding-top:72px}
+ .site-header{padding-inline:12px}
+ .nav-shell{min-height:62px;gap:8px}
+ .brand{gap:8px}
+ .brand-mark{width:37px;height:37px;font-size:20px;flex:0 0 37px}
+ .brand-copy strong{font-size:15px}
+ .brand-copy small{font-size:10px}
+ .nav-cta{padding:8px 10px;font-size:12px}
+ .page-intro{margin-top:20px}
+ .page-intro h1{font-size:clamp(22px,6vw,29px);line-height:1.35}
+ .exam-area{margin-top:22px}
+ .exam-heading{align-items:stretch}
+ .exam-actions{width:100%}
+ .exam-actions>*{flex:1 1 130px}
+ .exam-panel{padding:13px;border-radius:15px}
+ .exam-card-list{grid-template-columns:minmax(0,1fr);gap:12px}
+ .exam-modal{padding:5px}
+ .exam-modal-box{max-height:calc(100dvh - 10px);padding:12px;border-radius:14px}
+ .exam-take-header{flex-wrap:wrap;align-items:flex-start}
+ .exam-clock-wrap{min-width:82px}
+ .exam-take-layout{grid-template-columns:minmax(0,1fr)}
+ .exam-question-main{grid-column:1;grid-row:1;padding:12px}
+ .exam-question-sidebar{grid-column:1;grid-row:2;position:static;padding:12px}
+ .exam-question-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+ .exam-nav-number{min-width:0;min-height:38px}
+ .exam-answer-option{padding:11px}
+ .exam-question-controls>*{flex:1 1 120px}
+ .exam-review-list{grid-template-columns:minmax(0,1fr)}
+ .exam-social-link{flex:1 1 88px;min-width:0}
+ /* Admin nav becomes a compact, scrollable touch strip. */
+ body:has(>aside):has(>main){display:block;min-width:320px}
+ body>aside{position:sticky;top:0;z-index:3000;width:100%;height:auto;max-height:78px;inset:auto;display:flex;flex-direction:row;align-items:center;gap:5px;padding:7px 9px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin}
+ body>aside .db-brand,body>aside .db-nav-label{display:none}
+ body>aside button,body>aside .link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-height:42px;margin:0;padding:8px 10px;font-size:11px;white-space:nowrap}
+ body>main{margin:0!important;padding:15px 12px 34px!important;width:100%;max-width:100%}
+ body>main .db-topbar{gap:8px;flex-wrap:wrap}
+ body>main>h1{font-size:clamp(21px,6vw,28px)}
+ body>main>section{padding:13px;margin-bottom:13px;border-radius:15px}
+ body>main .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ body>main .cards .card{min-width:0;min-height:95px;padding:11px 9px;font-size:11px}
+ body>main .cards .num{font-size:clamp(22px,7vw,29px)}
+ body>main .toolbar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ body>main .toolbar>*{min-width:0;width:100%}
+ body>main form#examEditor .toolbar{grid-template-columns:1fr}
+ body>main .exam-meta-grid,body>main .exam-question-fields{grid-template-columns:minmax(0,1fr)}
+ body>main .exam-builder-toolbar{align-items:stretch}
+ body>main .exam-builder-toolbar>div{flex-wrap:wrap}
+ body>main .exam-submit-row>*{min-width:0}
+ body>main .scroll{margin-inline:0}
+}
+/* Tablets, foldables and compact laptops */
+@media(min-width:601px) and (max-width:1024px){
+ :root{--device-gutter:20px}
+ .nav-shell{min-height:68px}
+ .nav-links{gap:12px}
+ .nav-links a{font-size:13px}
+ .exam-area{margin-top:28px}
+ .exam-take-layout{grid-template-columns:minmax(0,1fr) 190px}
+ .exam-question-nav{grid-template-columns:repeat(5,minmax(0,1fr))}
+ body:has(>aside):has(>main){display:block}
+ body>aside{position:sticky;top:0;z-index:3000;width:100%;height:auto;max-height:82px;inset:auto;display:flex;flex-direction:row;align-items:center;gap:6px;padding:8px 12px;overflow-x:auto;white-space:nowrap}
+ body>aside .db-brand,body>aside .db-nav-label{display:none}
+ body>aside button,body>aside .link{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:auto;min-height:44px;margin:0;padding:9px 12px;font-size:12px;white-space:nowrap}
+ body>main{margin:0!important;padding:22px clamp(16px,3vw,30px)!important;width:100%;max-width:100%}
+ body>main .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* Large desktop, classroom displays and interactive whiteboards (landscape). */
+@media(min-width:1440px){
+ :root{--device-gutter:clamp(32px,3vw,64px)}
+ .nav-shell{min-height:88px}
+ .brand-mark{width:50px;height:50px}
+ .brand-copy strong{font-size:19px}
+ .nav-links a{font-size:16px}
+ .page-intro{margin-top:48px}
+ .page-intro h1{font-size:clamp(32px,2.3vw,46px)}
+ .exam-area{margin-top:48px}
+ .exam-panel,.exam-card{padding:clamp(22px,1.5vw,32px)}
+ .exam-card-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+ .exam-modal-box{width:min(94vw,1500px)}
+ .exam-question-prompt{font-size:clamp(23px,1.5vw,30px)}
+ body>aside{width:280px;padding:28px 20px}
+ body>main{margin-right:280px;padding:clamp(32px,3vw,58px)}
+ body>main .cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+ body>main>section{padding:clamp(22px,1.8vw,34px)}
+ body>main table{font-size:clamp(13px,.8vw,16px)}
+ body>main th,body>main td{padding:clamp(12px,.9vw,18px)}
+}
+/* Very wide 4K screens: readable content width, not stretched controls. */
+@media(min-width:2200px){
+ .nav-shell,.container,.exam-area,.page-intro{max-width:1900px}
+ body>main{max-width:2100px}
+ .exam-modal-box{max-width:1700px}
+}
+@media(orientation:landscape) and (max-height:650px){
+ .exam-modal{padding:6px}
+ .exam-modal-box{max-height:calc(100dvh - 12px);padding:12px}
+ .exam-question-prompt{margin-bottom:12px;line-height:1.6}
+ .exam-question-media img{max-height:42dvh}
+}
+@media(hover:none){.card:hover,.exam-card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
