@@ -127,8 +127,8 @@ async function reviewExamMistakes(){const code=document.getElementById('examRevi
      '<p>👤 المنشئ: '+esc(exam.creator_name||'—')+'</p>'+
      '<p>🕒 '+esc(date)+' · المدة '+(Number(exam.duration_minutes)||0)+' دقيقة</p>'+
      '<p>عدد المشاركات: '+(exam.participant_count??attempts.length)+'</p>'+
-     (closed?'<p>🏆 المراكز الثلاثة الأولى فقط</p>'+(attempts.length?podium:'<p>لا توجد نتائج نهائية معتمدة.</p>'):
-      (attempts.length?liveRows:'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
+     (closed?'<p>🏆 المراكز الثلاثة الأولى</p>'+(attempts.length?podium:'<p>لا توجد نتائج نهائية معتمدة.</p>'):
+      '<p>🏆 المتصدرون حتى الآن</p>'+((Array.isArray(exam.top_three)&&exam.top_three.length)?exam.top_three.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span><span style="text-align:left;white-space:nowrap"><b>'+esc(a.score??'—')+' / '+esc(a.max_score??'—')+'</b><small class="exam-small" style="display:block">⏱ '+formatAttemptDuration(a.started_at,a.submitted_at)+'</small></span></div>').join(''):'<p class="exam-small">لم تظهر نتائج مصححة بعد.</p>')+'<p>👥 جميع المشاركين</p>'+(attempts.length?liveRows:'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
    }).join('');
    firstLoad=false;
   }catch(error){
