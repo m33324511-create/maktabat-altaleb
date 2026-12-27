@@ -138,8 +138,8 @@ body>main .exam-question-fields{grid-template-columns:minmax(0,2fr) minmax(150px
  .exam-card-list{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
  .exam-modal-box{width:min(94vw,1500px)}
  .exam-question-prompt{font-size:clamp(23px,1.5vw,30px)}
- body>aside{width:280px;padding:28px 20px}
- body>main{margin-right:280px;padding:clamp(32px,3vw,58px)}
+ body>aside{width:100%;padding:28px 20px}
+ body>main{width:100%;max-width:none;margin:0;padding:clamp(32px,3vw,58px)}
  body>main .cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
  body>main>section{padding:clamp(22px,1.8vw,34px)}
  body>main table{font-size:clamp(13px,.8vw,16px)}
@@ -148,7 +148,7 @@ body>main .exam-question-fields{grid-template-columns:minmax(0,2fr) minmax(150px
 /* Very wide 4K screens: readable content width, not stretched controls. */
 @media(min-width:2200px){
  .nav-shell,.container,.exam-area,.page-intro{max-width:1900px}
- body>main{max-width:2100px}
+ body>main{width:100%;max-width:2100px;margin:0;justify-self:stretch}
  .exam-modal-box{max-width:1700px}
 }
 @media(orientation:landscape) and (max-height:650px){
