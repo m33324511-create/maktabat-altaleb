@@ -119,14 +119,14 @@ function updateExamClock(){const el=document.getElementById('studentExamClock');
 
 function renderExamPrompt(value){
  const source=String(value??'');
- const token=/!\\[([^\\]]*)\\]\\((https?:\\/\\/[^)\\s]+)\\)|(https?:\\/\\/[^\\s<>]+)/g;
+ const token=/!\[([^\]]*)\]\((https?:\/\/[^)\s]+)\)|(https?:\/\/[^\s<>]+)/g;
  let html='',last=0,match;
  while((match=token.exec(source))){
   const rawUrl=match[2]||match[3];
   const url=rawUrl.replace(/[),.؛،]+$/,'');
   const trailing=rawUrl.slice(url.length);
   const isMarkdown=Boolean(match[2]);
-  const isImage=isMarkdown||/\\.(?:png|jpe?g|gif|webp|svg|avif)(?:[?#].*)?$/i.test(url)||/\\/storage\\/v1\\/object\\/public\\//i.test(url);
+  const isImage=isMarkdown||/\.(?:png|jpe?g|gif|webp|svg|avif)(?:[?#].*)?$/i.test(url)||/\/storage\/v1\/object\/public\//i.test(url);
   if(!isImage)continue;
   html+=examEsc(source.slice(last,match.index));
   const alt=isMarkdown?match[1]:'صورة توضيحية للسؤال';
