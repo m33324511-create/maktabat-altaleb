@@ -76,7 +76,7 @@ async function loadPublicExams(){
   host.innerHTML=data.map(e=>{
    const attempts=Array.isArray(e.attempts)?e.attempts:[];
    return '<article class="exam-card"><h3>'+examEsc(e.title||'امتحان بدون عنوان')+'</h3><p>👤 المنشئ: '+examEsc(e.creator_name||'—')+'</p><p>🕒 '+(e.created_at?new Date(e.created_at).toLocaleString('ar-EG'):'—')+' · المدة '+(Number(e.duration_minutes)||0)+' دقيقة</p><p>عدد المشاركات: '+(e.participant_count??attempts.length)+'</p>'+
-    (e.status==='closed'?'<p>🏆 المراكز الثلاثة الأولى</p>'+(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>المركز '+examEsc(a.rank)+' — '+examEsc(a.student_name)+'</span></div>').join(''):'<p>لا توجد نتائج نهائية.</p>'):(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+examEsc(a.student_name)+'<small class="exam-small" style="display:block">'+(a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'بانتظار التصحيح':'تم التسليم')+'</small></span><b>'+(a.score==null?'—':examEsc(a.score)+' / '+examEsc(a.max_score))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
+    (e.status==='closed'?'<p>🏆 المراكز الثلاثة الأولى</p>'+(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+examEsc(a.rank)+' — '+examEsc(a.student_name)+'</span><b>'+examEsc(a.score??'—')+' / '+examEsc(a.max_score??'—')+'</b></div>').join(''):'<p>لا توجد نتائج نهائية.</p>'):(attempts.length?attempts.map(a=>'<div class="exam-result-row"><span>'+examEsc(a.student_name)+'<small class="exam-small" style="display:block">'+(a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'بانتظار التصحيح':'تم التسليم')+'</small></span><b>'+(a.score==null?'—':examEsc(a.score)+' / '+examEsc(a.max_score))+'</b></div>').join(''):'<p class="exam-small">لم يؤدِ أي طالب الامتحان بعد.</p>'))+'</article>';
   }).join('');
  }catch(e){
   const message=e&&e.message?e.message:'حدث خطأ أثناء تحميل السجل';
@@ -121,7 +121,7 @@ async function reviewExamMistakes(){const code=document.getElementById('examRevi
       const state=a.status==='started'?'يمتحن الآن':a.status==='pending_review'?'سلّم — بانتظار تصحيح المقالي':a.status==='graded'?'تم التسليم والتصحيح':'تم التسليم';
       return '<div class="exam-result-row"><span>'+esc(a.student_name)+'<small class="exam-small" style="display:block">'+state+'</small></span><b>'+(a.score==null?'—':esc(a.score)+' / '+esc(a.max_score))+'</b></div>';
     }).join('');
-    const podium=attempts.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span></div>').join('');
+    const podium=attempts.map(a=>'<div class="exam-result-row"><span>'+(Number(a.rank)===1?'🥇':Number(a.rank)===2?'🥈':'🥉')+' المركز '+esc(a.rank)+' — '+esc(a.student_name)+'</span><b>'+esc(a.score??'—')+' / '+esc(a.max_score??'—')+'</b></div>').join('');
     return '<article class="exam-card"><h3>'+esc(exam.title||'امتحان بدون عنوان')+'</h3>'+
      '<p>👤 المنشئ: '+esc(exam.creator_name||'—')+'</p>'+
      '<p>🕒 '+esc(date)+' · المدة '+(Number(exam.duration_minutes)||0)+' دقيقة</p>'+
